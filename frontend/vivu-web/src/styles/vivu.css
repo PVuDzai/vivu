@@ -456,6 +456,12 @@
   }
 }
 
+@media (min-width: 641px) {
+  .vv-mobile-menu-btn {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .vv-fleet-grid,
   .vv-stat-row {

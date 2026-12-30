@@ -6,6 +6,9 @@ obj/
 .vs/
 wwwroot/uploads/*
 !wwwroot/uploads/.gitkeep
+*.db
+*.db-shm
+*.db-wal
 
 # Node / Vite
 node_modules/

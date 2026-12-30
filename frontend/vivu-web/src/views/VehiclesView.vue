@@ -189,7 +189,7 @@ onMounted(() => {
       </div>
 
       <!-- Error state -->
-      <v-alert v-if="errorMessage" type="error" variant="tonal" rounded="xl" class="mb-6">
+      <v-alert v-if="errorMessage" type="error" rounded="xl" class="mb-6">
         {{ errorMessage }}
       </v-alert>
 

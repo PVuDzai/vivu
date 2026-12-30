@@ -59,7 +59,7 @@ function handleLogout() {
 
         <button
           type="button"
-          class="vv-pill-link d-md-none"
+          class="vv-pill-link vv-mobile-menu-btn"
           aria-label="Mở menu"
           @click="mobileDrawer = !mobileDrawer"
         >

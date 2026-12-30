@@ -2,7 +2,12 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import FullCalendar from '@fullcalendar/vue3'
-import dayGridPlugin from '@fullcalendar/daygrid'
+import breezyThemePlugin from '@fullcalendar/vue3/themes/breezy'
+import dayGridPlugin from '@fullcalendar/vue3/daygrid'
+import viLocale from '@fullcalendar/vue3/locales/vi'
+import '@fullcalendar/vue3/skeleton.css'
+import '@fullcalendar/vue3/themes/breezy/theme.css'
+import '@fullcalendar/vue3/themes/breezy/palettes/emerald.css'
 import { vehicleApi, bookingApi } from '../api'
 import { resolveMediaUrl } from '../api/axios'
 import { useAuthStore } from '../stores/auth'
@@ -35,9 +40,9 @@ function defaultLocal(daysAhead, hour) {
 }
 
 const calendarOptions = computed(() => ({
-  plugins: [dayGridPlugin],
+  plugins: [breezyThemePlugin, dayGridPlugin],
   initialView: 'dayGridMonth',
-  locale: 'vi',
+  locale: viLocale,
   height: 'auto',
   headerToolbar: { left: 'prev,next today', center: 'title', right: '' },
   events: busyRanges.value.map((r, idx) => ({

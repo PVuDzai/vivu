@@ -54,8 +54,11 @@ public class BookingsController : ControllerBase
         try
         {
             // Khóa dòng xe trong SQL Server để chống đặt trùng đồng thời (Race Condition)
-            await _db.Database.ExecuteSqlRawAsync(
-                "SELECT Id FROM Vehicles WITH (UPDLOCK, ROWLOCK) WHERE Id = {0}", req.VehicleId);
+            if (_db.Database.IsSqlServer())
+            {
+                await _db.Database.ExecuteSqlRawAsync(
+                    "SELECT Id FROM Vehicles WITH (UPDLOCK, ROWLOCK) WHERE Id = {0}", req.VehicleId);
+            }
 
             var vehicle = await _db.Vehicles.FirstOrDefaultAsync(v => v.Id == req.VehicleId);
             if (vehicle is null || vehicle.ApprovalStatus != "Approved" || vehicle.Status != "Active")

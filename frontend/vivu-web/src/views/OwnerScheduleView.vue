@@ -1,8 +1,13 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import FullCalendar from '@fullcalendar/vue3'
-import dayGridPlugin from '@fullcalendar/daygrid'
-import timeGridPlugin from '@fullcalendar/timegrid'
+import breezyThemePlugin from '@fullcalendar/vue3/themes/breezy'
+import dayGridPlugin from '@fullcalendar/vue3/daygrid'
+import timeGridPlugin from '@fullcalendar/vue3/timegrid'
+import viLocale from '@fullcalendar/vue3/locales/vi'
+import '@fullcalendar/vue3/skeleton.css'
+import '@fullcalendar/vue3/themes/breezy/theme.css'
+import '@fullcalendar/vue3/themes/breezy/palettes/emerald.css'
 import { bookingApi, vehicleApi } from '../api'
 
 const events = ref([])
@@ -11,9 +16,9 @@ const selectedVehicleId = ref(null)
 const loading = ref(true)
 
 const calendarOptions = computed(() => ({
-  plugins: [dayGridPlugin, timeGridPlugin],
+  plugins: [breezyThemePlugin, dayGridPlugin, timeGridPlugin],
   initialView: 'dayGridMonth',
-  locale: 'vi',
+  locale: viLocale,
   height: 'auto',
   headerToolbar: {
     left: 'prev,next today',

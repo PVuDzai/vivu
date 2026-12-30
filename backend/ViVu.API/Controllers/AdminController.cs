@@ -28,9 +28,11 @@ public class AdminController : ControllerBase
         var totalBookings = await _db.Bookings.CountAsync();
         var completedBookings = await _db.Bookings.CountAsync(b => b.Status == "Completed");
         var cancelledBookings = await _db.Bookings.CountAsync(b => b.Status == "Cancelled");
-        var platformRevenue = await _db.Bookings
+        var revenueList = await _db.Bookings
             .Where(b => b.Status == "Confirmed" || b.Status == "InProgress" || b.Status == "Completed")
-            .SumAsync(b => (decimal?)b.PlatformFee) ?? 0;
+            .Select(b => b.PlatformFee)
+            .ToListAsync();
+        var platformRevenue = revenueList.Sum();
 
         return Ok(new
         {
