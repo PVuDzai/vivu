@@ -1,0 +1,6 @@
+@ViVu.API_HostAddress = http://localhost:5258
+
+GET {{ViVu.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

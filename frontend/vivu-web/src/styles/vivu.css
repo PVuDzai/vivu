@@ -1,0 +1,467 @@
+/* Hallmark · shape: Bento Grid · genre: playful · theme: Squeeze (deal: manual) · posture: drenched · job: book · hero: Stage · nav: edge-aligned pill links · footer: mast · signature: live booking picker card on forest-green ground · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, kept Vuetify app shell utility styles alongside landing Squeeze bands so Renter/Owner/Admin screens share one consistent theme */
+/* Hallmark · answered F4 · primary filled button appears once per screen context; secondary actions use 2px ink-outlined buttons */
+/* Hallmark · answered F15 · container capped at 1400px with centered gutters and consistent 28px grid gap below hero */
+
+.vv-skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+}
+.vv-skip:focus-visible {
+  top: var(--space-md);
+}
+
+.vv-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Header / Navigation */
+.vv-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background-color: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.vv-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 72px;
+}
+
+.vv-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.625rem;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.vv-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.vv-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.vv-pill-link:hover {
+  background-color: var(--color-paper-3);
+}
+.vv-pill-link.router-link-active {
+  background-color: var(--color-paper-3);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.vv-pill-link:active {
+  transform: translateY(1px);
+}
+
+/* Buttons (Squeeze control pair, all 8 states) */
+.vv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.vv-btn:hover {
+  background-color: var(--color-paper-2);
+}
+.vv-btn:active {
+  transform: translateY(1px);
+}
+.vv-btn:disabled,
+.vv-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.vv-btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.vv-btn--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.vv-btn--primary:hover {
+  background-color: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+}
+
+.vv-btn--on-card {
+  border-color: var(--color-card-ink);
+  color: var(--color-card-ink);
+}
+.vv-btn--on-card:hover {
+  background-color: var(--color-card-rule);
+}
+
+/* Hero (Stage posture: fits 1280x800 cleanly) */
+.vv-hero {
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.vv-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.vv-hero__title {
+  font-size: var(--text-hero);
+  color: var(--color-ink);
+  margin-bottom: var(--space-sm);
+}
+
+.vv-hero__lede {
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  max-width: 46ch;
+  margin-bottom: var(--space-lg);
+}
+
+/* The one raised warm-white Squeeze card */
+.vv-card-surface {
+  background-color: var(--color-card);
+  color: var(--color-card-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg);
+}
+
+/* Hero photo slot */
+.vv-photo-slot {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--color-paper-3);
+  aspect-ratio: 4 / 3;
+}
+
+.vv-photo-slot > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* Bands & Tiles (Squeeze surface ladder) */
+.vv-band-deep {
+  background-color: var(--color-paper-3);
+  padding-block: var(--section-gap);
+}
+
+.vv-band-mid {
+  background-color: var(--color-paper-2);
+  padding-block: var(--section-gap);
+}
+
+.vv-section {
+  padding-block: var(--section-gap);
+}
+
+.vv-section-head {
+  font-size: var(--text-section);
+  color: var(--color-ink);
+  margin-bottom: var(--space-md);
+}
+
+.vv-figure {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-figure);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink);
+}
+
+.vv-tile {
+  background-color: var(--color-paper-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.vv-tile--interactive:hover {
+  background-color: var(--color-paper-3);
+}
+
+.vv-tile--selected {
+  background-color: var(--color-paper-3);
+  box-shadow: inset 0 0 0 3px var(--color-accent);
+}
+
+/* Fleet Grid (minmax(0, 1fr) strictly enforced) */
+.vv-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+.vv-vehicle-tile {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-paper-2);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.vv-vehicle-tile:hover {
+  background-color: var(--color-paper-3);
+}
+
+.vv-vehicle-tile__media {
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-paper-3);
+  overflow: hidden;
+}
+
+.vv-vehicle-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vv-vehicle-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  flex: 1;
+}
+
+.vv-vehicle-tile__title {
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.vv-vehicle-tile__price {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.5rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink);
+}
+
+.vv-spec-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.vv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-3);
+  color: var(--color-ink-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+/* Plain rows with 1px hair rules (Squeeze Range) */
+.vv-rows {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.vv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  align-items: start;
+}
+
+.vv-row__title {
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.vv-row__text {
+  color: var(--color-muted);
+  max-width: 60ch;
+}
+
+/* App Shell & Workspace screens */
+.vv-page {
+  padding-block: var(--space-xl) var(--space-3xl);
+}
+
+.vv-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.vv-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.vv-stat-item {
+  background-color: var(--color-paper-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+}
+
+.vv-stat-item__num {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink);
+}
+
+.vv-stat-item__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-muted);
+  margin-top: var(--space-xs);
+}
+
+/* Footer (Mast style) */
+.vv-footer {
+  border-top: var(--rule-bar) solid var(--color-rule);
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.vv-footer__mast {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  margin-bottom: var(--space-lg);
+}
+
+.vv-footer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* Vuetify 3 Hallmark Overrides (Gate 67: no uppercase tracked buttons/labels) */
+.v-application {
+  background: transparent !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-body) !important;
+}
+
+.v-btn {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-control) !important;
+}
+
+.v-tab {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+}
+
+.v-data-table th {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+}
+
+/* FullCalendar Squeeze integration */
+.fc {
+  --fc-border-color: var(--color-card-rule);
+  --fc-button-bg-color: var(--color-paper);
+  --fc-button-border-color: var(--color-paper);
+  --fc-button-hover-bg-color: var(--color-paper-3);
+  --fc-button-active-bg-color: var(--color-paper-3);
+  --fc-today-bg-color: var(--color-selection);
+  font-family: var(--font-body);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .vv-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vv-fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vv-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vv-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 640px) {
+  .vv-fleet-grid,
+  .vv-stat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vv-nav__links {
+    display: none;
+  }
+}

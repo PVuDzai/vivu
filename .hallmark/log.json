@@ -1,0 +1,36 @@
+[
+  {
+    "date": "2026-12-30",
+    "shape": "Bento Grid",
+    "theme": "Squeeze",
+    "genre": "playful",
+    "deal": "manual",
+    "axes": {
+      "paper": "mid 41 154",
+      "display": "Gabarito 800",
+      "accent": "warm 56",
+      "posture": "drenched"
+    },
+    "hero": "Stage",
+    "nav": "edge-aligned pill links",
+    "footer": "mast",
+    "imagery": "daylight vehicle photographs in slots with Unsplash credits",
+    "photos": [
+      "hero: Unsplash daylight car",
+      "fleet cards: Unsplash car photos"
+    ],
+    "entry": "frontend/vivu-web/src/styles/vivu.css",
+    "fingerprint": "BentoGrid-Stage-Squeeze-Playful-Drenched-Mast",
+    "sections": [
+      "Hero (booking picker card + daylight photo)",
+      "Statement Price Band (550k)",
+      "Featured Fleet Grid",
+      "Plain Guarantee Rows",
+      "Become an Owner Close Band",
+      "Mast Footer"
+    ],
+    "signature": "live booking picker card on forest-green ground",
+    "waived": [],
+    "prompt": "Vi Vu P2P self-drive car rental and schedule management platform"
+  }
+]

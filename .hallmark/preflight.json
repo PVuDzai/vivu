@@ -1,0 +1,18 @@
+{
+  "scanned": "2026-12-30",
+  "findings": {
+    "fonts": "none declared yet (fresh Vite + Vue 3 scaffold)",
+    "palette": "none declared yet",
+    "motion": "none declared yet",
+    "spacing": "Vuetify 3 (to be installed per BTL report spec)",
+    "framework": "Vue 3 (^3.5.48) + Vite (^8.4.5) in frontend/vivu-web/package.json; ASP.NET Core 8 Web API in backend/ViVu.API/ViVu.API.csproj"
+  },
+  "preserve": [
+    "Vue 3 + Vite + Vuetify 3 + Pinia + Axios + Vue Router stack (course requirement)",
+    "ASP.NET Core 8 Web API + EF Core + SQL Server backend architecture"
+  ],
+  "introduce": [
+    "Hallmark design direction, theme tokens (tokens.css + base.css mapped into Vuetify 3)",
+    "Hallmark Floor gates, hero discipline, imagery slots, and sloplint sweep"
+  ]
+}
