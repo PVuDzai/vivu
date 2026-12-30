@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import FullCalendar from '@fullcalendar/vue3'
 import breezyThemePlugin from '@fullcalendar/vue3/themes/breezy'
 import dayGridPlugin from '@fullcalendar/vue3/daygrid'
+import listPlugin from '@fullcalendar/vue3/list'
 import viLocale from '@fullcalendar/vue3/locales/vi'
 import '@fullcalendar/vue3/skeleton.css'
 import '@fullcalendar/vue3/themes/breezy/theme.css'
@@ -39,20 +40,53 @@ function defaultLocal(daysAhead, hour) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`
 }
 
+function getBusyMeta(type) {
+  if (type === 'Booking') return { cls: 'booking', icon: 'mdi-car-key', label: 'Đã có khách thuê' }
+  if (type === 'Maintenance') return { cls: 'maint', icon: 'mdi-wrench', label: 'Đang bảo dưỡng' }
+  return { cls: 'block', icon: 'mdi-calendar-lock', label: 'Chủ xe khóa bận' }
+}
+
+function formatShortTime(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false })
+}
+
+const detailCalendarRef = ref(null)
+const currentCalView = ref('dayGridMonth')
+
+function switchCalView(viewName) {
+  currentCalView.value = viewName
+  detailCalendarRef.value?.getApi()?.changeView(viewName)
+}
+
 const calendarOptions = computed(() => ({
-  plugins: [breezyThemePlugin, dayGridPlugin],
-  initialView: 'dayGridMonth',
+  plugins: [breezyThemePlugin, dayGridPlugin, listPlugin],
+  initialView: currentCalView.value,
   locale: viLocale,
+  firstDay: 1,
   height: 'auto',
+  eventDisplay: 'block',
+  dayMaxEvents: 3,
+  moreLinkText: (n) => `+${n} lịch nữa`,
+  noEventsText: 'Xe đang trống lịch trong tháng này.',
+  buttonText: { today: 'Hôm nay' },
   headerToolbar: { left: 'prev,next today', center: 'title', right: '' },
-  events: busyRanges.value.map((r, idx) => ({
-    id: String(idx),
-    title: r.title,
-    start: r.startTime,
-    end: r.endTime,
-    backgroundColor: r.type === 'Booking' ? '#16794E' : r.type === 'Maintenance' ? '#D97706' : '#475569',
-    borderColor: 'transparent',
-  })),
+  datesSet: (info) => {
+    currentCalView.value = info.view.type
+  },
+  events: busyRanges.value.map((r, idx) => {
+    const meta = getBusyMeta(r.type)
+    return {
+      id: String(idx),
+      title: r.title || meta.label,
+      start: r.startTime,
+      end: r.endTime,
+      classNames: ['vv-fc-event', `vv-fc-event--${meta.cls}`],
+      extendedProps: { type: r.type },
+    }
+  }),
 }))
 
 async function loadData() {
@@ -185,11 +219,68 @@ onMounted(() => loadData())
 
           <!-- Availability Calendar -->
           <div class="vv-card-surface mb-6">
-            <h2 style="font-size: var(--text-title); margin-bottom: var(--space-xs);">Lịch bận và bảo dưỡng của xe</h2>
-            <p style="font-size: var(--text-sm); color: var(--color-card-muted); margin-bottom: var(--space-md);">
-              Xanh lá: Đã có người thuê. Vàng cam: Lịch bảo dưỡng. Xám: Chủ xe khóa bận cá nhân.
-            </p>
-            <FullCalendar :options="calendarOptions" />
+            <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-3">
+              <h2 style="font-size: var(--text-title); color: var(--color-card-ink);">Lịch bận và bảo dưỡng của xe</h2>
+              <div class="vv-view-switch" role="group" aria-label="Chế độ xem lịch xe">
+                <button
+                  type="button"
+                  class="vv-view-switch__btn"
+                  :aria-pressed="currentCalView === 'dayGridMonth'"
+                  @click="switchCalView('dayGridMonth')"
+                >
+                  <v-icon icon="mdi-calendar-month" size="16" aria-hidden="true" />
+                  Lịch tháng
+                </button>
+                <button
+                  type="button"
+                  class="vv-view-switch__btn"
+                  :aria-pressed="currentCalView === 'listMonth'"
+                  @click="switchCalView('listMonth')"
+                >
+                  <v-icon icon="mdi-format-list-bulleted" size="16" aria-hidden="true" />
+                  Danh sách
+                </button>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap ga-2 mb-3">
+              <span class="vv-cat-badge vv-cat-badge--booking">
+                <v-icon icon="mdi-car-key" size="14" aria-hidden="true" />
+                Đơn thuê xe
+              </span>
+              <span class="vv-cat-badge vv-cat-badge--maint">
+                <v-icon icon="mdi-wrench" size="14" aria-hidden="true" />
+                Bảo dưỡng
+              </span>
+              <span class="vv-cat-badge vv-cat-badge--block">
+                <v-icon icon="mdi-calendar-lock" size="14" aria-hidden="true" />
+                Khóa cá nhân
+              </span>
+            </div>
+            <div class="vv-calendar-host">
+              <FullCalendar ref="detailCalendarRef" :options="calendarOptions">
+                <template #eventContent="arg">
+                  <div v-if="arg.view.type.startsWith('list')" class="vv-fc-list-row">
+                    <span class="vv-cat-badge" :class="`vv-cat-badge--${getBusyMeta(arg.event.extendedProps.type).cls}`">
+                      <v-icon :icon="getBusyMeta(arg.event.extendedProps.type).icon" size="14" aria-hidden="true" />
+                      {{ getBusyMeta(arg.event.extendedProps.type).label }}
+                    </span>
+                    <span class="vv-fc-list-title">{{ arg.event.title }}</span>
+                  </div>
+                  <div
+                    v-else
+                    class="vv-fc-pill"
+                    :class="`vv-fc-pill--${getBusyMeta(arg.event.extendedProps.type).cls}`"
+                    :title="arg.event.title"
+                  >
+                    <v-icon :icon="getBusyMeta(arg.event.extendedProps.type).icon" size="13" aria-hidden="true" />
+                    <span v-if="!arg.view.type.startsWith('dayGrid')" class="vv-fc-pill__time">
+                      {{ formatShortTime(arg.event.start) }}
+                    </span>
+                    <span class="vv-fc-pill__title">{{ arg.event.title }}</span>
+                  </div>
+                </template>
+              </FullCalendar>
+            </div>
           </div>
 
           <!-- Reviews -->

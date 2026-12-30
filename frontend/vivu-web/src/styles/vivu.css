@@ -428,15 +428,423 @@
   font-weight: 700 !important;
 }
 
-/* FullCalendar Squeeze integration */
-.fc {
+/* FullCalendar v7 breezy Squeeze integration & high-contrast readable pills */
+.vv-calendar-host {
+  --fc-breezy-primary: var(--color-paper);
+  --fc-breezy-primary-over: var(--color-paper-3);
+  --fc-breezy-primary-foreground: var(--color-cal-ink);
+  --fc-breezy-event: var(--color-cal-booking);
+  --fc-breezy-event-contrast: var(--color-cal-ink);
+  --fc-breezy-highlight: var(--color-cal-today-bg);
+  --fc-breezy-border: var(--color-card-rule);
+  --fc-breezy-muted-border: var(--color-card-rule);
+  --fc-breezy-strong-border: var(--color-card-rule);
+  --fc-breezy-background: var(--color-card);
+  --fc-breezy-foreground: var(--color-card-ink);
+  --fc-breezy-strong-foreground: var(--color-card-ink);
+  --fc-breezy-muted-foreground: var(--color-card-muted);
   --fc-border-color: var(--color-card-rule);
-  --fc-button-bg-color: var(--color-paper);
-  --fc-button-border-color: var(--color-paper);
-  --fc-button-hover-bg-color: var(--color-paper-3);
-  --fc-button-active-bg-color: var(--color-paper-3);
-  --fc-today-bg-color: var(--color-selection);
+  --fc-today-bg-color: var(--color-cal-today-bg);
+  --fc-page-bg-color: var(--color-card);
   font-family: var(--font-body);
+  color: var(--color-card-ink);
+}
+
+.vv-calendar-host .fc-toolbar-title,
+.vv-calendar-host h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-title);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-card-ink);
+  text-transform: capitalize;
+}
+
+.vv-calendar-host .fc-daygrid-day-frame {
+  min-height: 102px;
+}
+
+.vv-calendar-host .vv-fc-event {
+  border: none !important;
+  border-radius: 9px !important;
+  padding: 0 !important;
+  margin-bottom: 3px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+
+.vv-calendar-host .vv-fc-event:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.vv-calendar-host .vv-fc-event--booking {
+  background-color: var(--color-cal-booking) !important;
+  color: var(--color-cal-ink) !important;
+}
+
+.vv-calendar-host .vv-fc-event--maint {
+  background-color: var(--color-cal-maint) !important;
+  color: var(--color-cal-ink) !important;
+}
+
+.vv-calendar-host .vv-fc-event--block {
+  background-color: var(--color-cal-block) !important;
+  color: var(--color-cal-ink) !important;
+}
+
+.vv-calendar-host .vv-fc-event--selected {
+  box-shadow: 0 0 0 2px var(--color-card), 0 0 0 4px var(--color-focus) !important;
+}
+
+.vv-fc-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  color: var(--color-cal-ink);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.vv-fc-pill--booking {
+  background-color: var(--color-cal-booking);
+}
+
+.vv-fc-pill--maint {
+  background-color: var(--color-cal-maint);
+}
+
+.vv-fc-pill--block {
+  background-color: var(--color-cal-block);
+}
+
+.vv-fc-pill__time {
+  flex-shrink: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  opacity: 0.94;
+}
+
+.vv-fc-pill__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.vv-fc-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-card-ink);
+  padding-block: 2px;
+}
+
+.vv-fc-list-title {
+  font-weight: 700;
+  color: var(--color-card-ink);
+}
+
+.vv-fc-list-sub {
+  font-size: var(--text-xs);
+  color: var(--color-card-muted);
+}
+
+/* Schedule Workbench (App Screen on Squeeze warm-white card) */
+.vv-schedule-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-card-rule);
+}
+
+.vv-schedule-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.vv-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: var(--rule-bar) solid var(--color-card-rule);
+  background-color: var(--color-card);
+  color: var(--color-card-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.vv-cat-pill:hover {
+  background-color: var(--color-cal-surface-alt);
+}
+
+.vv-cat-pill--all[aria-pressed="true"] {
+  background-color: var(--color-paper);
+  border-color: var(--color-paper);
+  color: var(--color-cal-ink);
+}
+
+.vv-cat-pill--booking[aria-pressed="true"] {
+  background-color: var(--color-cal-booking);
+  border-color: var(--color-cal-booking);
+  color: var(--color-cal-ink);
+}
+
+.vv-cat-pill--maint[aria-pressed="true"] {
+  background-color: var(--color-cal-maint);
+  border-color: var(--color-cal-maint);
+  color: var(--color-cal-ink);
+}
+
+.vv-cat-pill--block[aria-pressed="true"] {
+  background-color: var(--color-cal-block);
+  border-color: var(--color-cal-block);
+  color: var(--color-cal-ink);
+}
+
+.vv-cat-pill__count {
+  font-variant-numeric: lining-nums tabular-nums;
+  opacity: 0.88;
+}
+
+.vv-view-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-cal-surface-alt);
+  border: var(--rule-hair) solid var(--color-card-rule);
+  gap: 4px;
+}
+
+.vv-view-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  border: none;
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--color-card-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.vv-view-switch__btn:hover {
+  background-color: var(--color-card-rule);
+}
+
+.vv-view-switch__btn[aria-pressed="true"] {
+  background-color: var(--color-paper);
+  color: var(--color-cal-ink);
+}
+
+.vv-schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.vv-schedule-calendar-pane {
+  min-width: 0;
+}
+
+.vv-schedule-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.vv-detail-panel {
+  background-color: var(--color-cal-surface-alt);
+  border: var(--rule-hair) solid var(--color-card-rule);
+  border-radius: var(--radius-control);
+  padding: var(--space-md);
+}
+
+.vv-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-cal-ink);
+}
+
+.vv-cat-badge--booking {
+  background-color: var(--color-cal-booking);
+}
+
+.vv-cat-badge--maint {
+  background-color: var(--color-cal-maint);
+}
+
+.vv-cat-badge--block {
+  background-color: var(--color-cal-block);
+}
+
+.vv-detail-rows {
+  border-top: var(--rule-hair) solid var(--color-card-rule);
+  margin-top: var(--space-sm);
+}
+
+.vv-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-card-rule);
+  font-size: var(--text-sm);
+}
+
+.vv-detail-row__label {
+  color: var(--color-card-muted);
+  flex-shrink: 0;
+}
+
+.vv-detail-row__val {
+  color: var(--color-card-ink);
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.vv-agenda-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-hair) solid var(--color-card-rule);
+  max-height: 410px;
+  overflow-y: auto;
+}
+
+.vv-agenda-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-sm) var(--space-xs);
+  background-color: transparent;
+  border: none;
+  border-bottom: var(--rule-hair) solid var(--color-card-rule);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.vv-agenda-item:hover {
+  background-color: var(--color-cal-surface-alt);
+}
+
+.vv-agenda-item--active {
+  background-color: var(--color-cal-booking-soft);
+}
+
+.vv-agenda-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background-color: var(--color-cal-surface-alt);
+  color: var(--color-card-ink);
+}
+
+.vv-agenda-date__day {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.25rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.vv-agenda-date__mon {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-card-muted);
+  margin-top: 2px;
+}
+
+.vv-agenda-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vv-agenda-meta__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.vv-agenda-meta__title {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-card-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vv-agenda-meta__sub {
+  font-size: var(--text-xs);
+  color: var(--color-card-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vv-agenda-tag {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.vv-agenda-tag--booking {
+  background-color: var(--color-cal-booking-soft);
+  color: var(--color-cal-booking-ink);
+}
+
+.vv-agenda-tag--maint {
+  background-color: var(--color-cal-maint-soft);
+  color: var(--color-cal-maint-ink);
+}
+
+.vv-agenda-tag--block {
+  background-color: var(--color-cal-block-soft);
+  color: var(--color-cal-block-ink);
 }
 
 /* Responsive */
@@ -453,6 +861,9 @@
   .vv-row {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xs);
+  }
+  .vv-schedule-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -475,5 +886,16 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .fc .fc-daygrid-day-frame {
+    min-height: 76px;
+  }
+  .vv-view-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .vv-view-switch__btn {
+    flex: 1;
+    justify-content: center;
   }
 }

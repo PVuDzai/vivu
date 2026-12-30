@@ -200,6 +200,7 @@ public class BookingsController : ControllerBase
         var bookingEvents = await _db.Bookings
             .Include(b => b.Vehicle)
             .Include(b => b.Renter)
+            .Include(b => b.Contract)
             .Where(b => myVehicleIds.Contains(b.VehicleId) && b.Status != "Cancelled")
             .Select(b => new
             {
@@ -207,10 +208,16 @@ public class BookingsController : ControllerBase
                 EntityId = b.Id,
                 Category = "Booking",
                 Title = $"Thuê: {b.Vehicle.Brand} {b.Vehicle.Model} ({b.Renter.FullName})",
+                ShortTitle = $"{b.Vehicle.Model} - {b.Renter.FullName}",
+                VehicleName = $"{b.Vehicle.Brand} {b.Vehicle.Model}",
+                b.Vehicle.LicensePlate,
+                Subtitle = $"Khách thuê: {b.Renter.FullName} ({b.BookingCode})",
                 Start = b.StartTime,
                 End = b.EndTime,
                 b.Status,
-                b.VehicleId
+                b.VehicleId,
+                ContractId = b.Contract != null ? b.Contract.Id : (int?)null,
+                Amount = (decimal?)b.TotalAmount
             })
             .ToListAsync();
 
@@ -223,10 +230,16 @@ public class BookingsController : ControllerBase
                 EntityId = bl.Id,
                 Category = "Block",
                 Title = $"Khóa bận: {bl.Vehicle.Brand} {bl.Vehicle.Model} ({bl.Reason})",
+                ShortTitle = $"{bl.Vehicle.Model} - Khóa bận",
+                VehicleName = $"{bl.Vehicle.Brand} {bl.Vehicle.Model}",
+                bl.Vehicle.LicensePlate,
+                Subtitle = bl.Reason ?? "Lịch bận cá nhân",
                 Start = bl.StartTime,
                 End = bl.EndTime,
                 Status = "Blocked",
-                bl.VehicleId
+                bl.VehicleId,
+                ContractId = (int?)null,
+                Amount = (decimal?)null
             })
             .ToListAsync();
 
@@ -239,14 +252,20 @@ public class BookingsController : ControllerBase
                 EntityId = m.Id,
                 Category = "Maintenance",
                 Title = $"Bảo dưỡng: {m.Vehicle.Brand} {m.Vehicle.Model} ({m.Title})",
+                ShortTitle = $"{m.Vehicle.Model} - Bảo dưỡng",
+                VehicleName = $"{m.Vehicle.Brand} {m.Vehicle.Model}",
+                m.Vehicle.LicensePlate,
+                Subtitle = string.IsNullOrWhiteSpace(m.GarageName) ? m.Title : $"{m.Title} ({m.GarageName})",
                 Start = m.StartTime,
                 End = m.EndTime,
                 m.Status,
-                m.VehicleId
+                m.VehicleId,
+                ContractId = (int?)null,
+                Amount = (decimal?)m.Cost
             })
             .ToListAsync();
 
-        return Ok(bookingEvents.Concat(blockEvents).Concat(maintenanceEvents));
+        return Ok(bookingEvents.Concat(blockEvents).Concat(maintenanceEvents).OrderBy(e => e.Start));
     }
 
     [Authorize(Roles = "Owner,Admin")]

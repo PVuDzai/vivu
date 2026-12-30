@@ -22,9 +22,18 @@
   --color-error: oklch(64% 0.180 26);
   --color-scrim: oklch(24% 0.060 156 / 0.56);
   --color-selection: oklch(83% 0.115 56 / 0.45);
-  --color-cal-booking: oklch(46% 0.115 154);
-  --color-cal-block: oklch(48% 0.030 245);
-  --color-cal-maint: oklch(66% 0.150 58);
+  --color-cal-booking: oklch(39% 0.115 154);
+  --color-cal-booking-soft: oklch(93% 0.032 154);
+  --color-cal-booking-ink: oklch(25% 0.080 154);
+  --color-cal-block: oklch(39% 0.030 250);
+  --color-cal-block-soft: oklch(92% 0.014 250);
+  --color-cal-block-ink: oklch(25% 0.028 250);
+  --color-cal-maint: oklch(50% 0.145 55);
+  --color-cal-maint-soft: oklch(94% 0.044 70);
+  --color-cal-maint-ink: oklch(32% 0.095 55);
+  --color-cal-ink: oklch(99% 0.005 90);
+  --color-cal-surface-alt: oklch(93.5% 0.012 86);
+  --color-cal-today-bg: oklch(92% 0.052 78);
 
   /* Typography */
   --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
