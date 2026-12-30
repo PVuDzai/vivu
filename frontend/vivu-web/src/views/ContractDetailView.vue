@@ -11,6 +11,7 @@ const contract = ref(null)
 const loading = ref(true)
 const saving = ref(false)
 const feedback = ref({ type: '', text: '' })
+const handoverError = ref('')
 
 const checkinForm = ref({ checkinOdoKm: 0, checkinFuelPct: 80 })
 const checkoutForm = ref({ checkoutOdoKm: 0, checkoutFuelPct: 80, extraFeeAmount: 0, extraFeeNote: '' })
@@ -32,6 +33,7 @@ async function loadContract() {
     checkinForm.value.checkinOdoKm = data.checkinOdoKm || currentOdo
     checkoutForm.value.checkoutOdoKm = data.checkoutOdoKm || data.checkinOdoKm || currentOdo
   } catch (err) {
+    contract.value = null
     feedback.value = { type: 'error', text: err.response?.data?.message || 'Không thể tải hợp đồng.' }
   } finally {
     loading.value = false
@@ -55,12 +57,15 @@ async function handleSign(dataUrl) {
 async function submitCheckin() {
   saving.value = true
   feedback.value = { type: '', text: '' }
+  handoverError.value = ''
   try {
     const { data } = await contractApi.checkin(contract.value.id, checkinForm.value)
     feedback.value = { type: 'success', text: data.message }
     await loadContract()
   } catch (err) {
-    feedback.value = { type: 'error', text: err.response?.data?.message || 'Không thể Check-in giao xe.' }
+    const msg = err.response?.data?.message || 'Không thể Check-in giao xe.'
+    handoverError.value = msg
+    feedback.value = { type: 'error', text: msg }
   } finally {
     saving.value = false
   }
@@ -69,6 +74,7 @@ async function submitCheckin() {
 async function submitCheckout() {
   saving.value = true
   feedback.value = { type: '', text: '' }
+  handoverError.value = ''
   try {
     const { data } = await contractApi.checkout(contract.value.id, checkoutForm.value)
     let msg = data.message
@@ -78,7 +84,9 @@ async function submitCheckout() {
     feedback.value = { type: data.maintenanceAlertTriggered ? 'warning' : 'success', text: msg }
     await loadContract()
   } catch (err) {
-    feedback.value = { type: 'error', text: err.response?.data?.message || 'Không thể Check-out trả xe.' }
+    const msg = err.response?.data?.message || 'Không thể Check-out trả xe.'
+    handoverError.value = msg
+    feedback.value = { type: 'error', text: msg }
   } finally {
     saving.value = false
   }
@@ -214,6 +222,9 @@ onMounted(() => loadContract())
           class="vv-card-surface mb-6"
         >
           <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Lập biên bản giao xe (Check-in)</h2>
+          <v-alert v-if="handoverError" type="error" variant="tonal" rounded="lg" class="mb-4">
+            {{ handoverError }}
+          </v-alert>
           <v-row dense>
             <v-col cols="12" sm="6">
               <v-text-field v-model.number="checkinForm.checkinOdoKm" label="Số km ODO lúc giao xe" type="number" hide-details="auto" />
@@ -232,6 +243,9 @@ onMounted(() => loadContract())
           class="vv-card-surface"
         >
           <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">Lập biên bản nhận lại xe (Check-out)</h2>
+          <v-alert v-if="handoverError" type="error" variant="tonal" rounded="lg" class="mb-4">
+            {{ handoverError }}
+          </v-alert>
           <v-row dense>
             <v-col cols="12" sm="4">
               <v-text-field v-model.number="checkoutForm.checkoutOdoKm" label="Số km ODO lúc trả xe" type="number" hide-details="auto" />
@@ -251,6 +265,16 @@ onMounted(() => loadContract())
           </button>
         </div>
       </template>
+
+      <div v-else class="vv-tile text-center" style="padding: var(--space-2xl);">
+        <h1 style="font-size: var(--text-title); margin-bottom: var(--space-xs);">Không tìm thấy hợp đồng</h1>
+        <p style="color: var(--color-muted); margin-bottom: var(--space-lg);">
+          {{ feedback.text || 'Đơn đặt xe này chưa có hợp đồng hoặc bạn không có quyền truy cập.' }}
+        </p>
+        <router-link to="/my-trips" class="vv-btn vv-btn--primary">
+          Quay lại Chuyến đi của tôi
+        </router-link>
+      </div>
     </div>
   </section>
 </template>

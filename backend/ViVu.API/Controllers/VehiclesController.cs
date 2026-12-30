@@ -92,8 +92,8 @@ public class VehiclesController : ControllerBase
 
         query = sort switch
         {
-            "price_asc" => query.OrderBy(v => v.PricePerDay),
-            "price_desc" => query.OrderByDescending(v => v.PricePerDay),
+            "price_asc" => query.OrderBy(v => (double)v.PricePerDay),
+            "price_desc" => query.OrderByDescending(v => (double)v.PricePerDay),
             "rating" => query.OrderByDescending(v => v.Reviews.Any() ? v.Reviews.Average(r => r.Rating) : 0),
             _ => query.OrderByDescending(v => v.CreatedAt)
         };

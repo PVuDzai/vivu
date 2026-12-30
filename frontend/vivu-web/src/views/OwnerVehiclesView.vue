@@ -121,13 +121,18 @@ async function saveVehicle() {
     vehicleDialog.value = false
     await loadVehicles()
   } catch (err) {
-    feedback.value = { type: 'error', text: err.response?.data?.message || 'Lưu thông tin xe thất bại.' }
+    const msg = err.response?.data?.message || 'Lưu thông tin xe thất bại.'
+    dialogError.value = msg
+    feedback.value = { type: 'error', text: msg }
   } finally {
     saving.value = false
   }
 }
 
+const dialogError = ref('')
+
 function openBlock(item) {
+  dialogError.value = ''
   blockVehicle.value = item
   blockForm.value = { startTime: '', endTime: '', reason: 'Lịch bận cá nhân' }
   blockDialog.value = true
@@ -135,6 +140,7 @@ function openBlock(item) {
 
 async function saveBlock() {
   saving.value = true
+  dialogError.value = ''
   try {
     await vehicleApi.addBlock(blockVehicle.value.id, {
       startTime: new Date(blockForm.value.startTime).toISOString(),
@@ -145,7 +151,9 @@ async function saveBlock() {
     feedback.value = { type: 'success', text: 'Đã khóa lịch bận cho xe.' }
     await loadVehicles()
   } catch (err) {
-    feedback.value = { type: 'error', text: err.response?.data?.message || 'Không thể khóa lịch.' }
+    const msg = err.response?.data?.message || 'Không thể khóa lịch.'
+    dialogError.value = msg
+    feedback.value = { type: 'error', text: msg }
   } finally {
     saving.value = false
   }
@@ -219,11 +227,14 @@ onMounted(() => loadVehicles())
       </div>
 
       <!-- Create / Edit Vehicle Dialog -->
-      <v-dialog v-model="vehicleDialog" max-width="760">
+      <v-dialog v-model="vehicleDialog" max-width="760" @update:model-value="v => { if (!v) dialogError = '' }">
         <v-card color="surface" rounded="xl" class="pa-6">
           <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">
             {{ editingId ? 'Chỉnh sửa thông tin xe' : 'Đăng xe tự lái mới' }}
           </h2>
+          <v-alert v-if="dialogError" type="error" variant="tonal" rounded="lg" class="mb-4">
+            {{ dialogError }}
+          </v-alert>
           <v-row dense>
             <v-col cols="12" sm="4"><v-text-field v-model="form.brand" label="Hãng xe" hide-details="auto" /></v-col>
             <v-col cols="12" sm="4"><v-text-field v-model="form.model" label="Mẫu xe" hide-details="auto" /></v-col>
@@ -254,11 +265,14 @@ onMounted(() => loadVehicles())
       </v-dialog>
 
       <!-- Block Personal Dates Dialog -->
-      <v-dialog v-model="blockDialog" max-width="480">
+      <v-dialog v-model="blockDialog" max-width="480" @update:model-value="v => { if (!v) dialogError = '' }">
         <v-card color="surface" rounded="xl" class="pa-6">
           <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">
             Khóa lịch bận: {{ blockVehicle?.brand }} {{ blockVehicle?.model }}
           </h2>
+          <v-alert v-if="dialogError" type="error" variant="tonal" rounded="lg" class="mb-4">
+            {{ dialogError }}
+          </v-alert>
           <v-text-field v-model="blockForm.startTime" label="Bắt đầu bận" type="datetime-local" class="mb-3" hide-details="auto" />
           <v-text-field v-model="blockForm.endTime" label="Kết thúc bận" type="datetime-local" class="mb-3" hide-details="auto" />
           <v-text-field v-model="blockForm.reason" label="Lý do khóa lịch" class="mb-4" hide-details="auto" />

@@ -39,7 +39,7 @@ function handleLogout() {
             <template #activator="{ props }">
               <button type="button" class="vv-pill-link" v-bind="props">
                 <v-icon icon="mdi-account-circle-outline" size="20" aria-hidden="true" />
-                <span>{{ auth.user?.fullName || auth.user?.username }}</span>
+                <span class="vv-user-name">{{ auth.user?.fullName || auth.user?.username }}</span>
               </button>
             </template>
             <v-list bg-color="surface" density="comfortable" rounded="lg">

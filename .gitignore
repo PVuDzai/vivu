@@ -4,8 +4,8 @@ obj/
 *.user
 *.suo
 .vs/
-wwwroot/uploads/*
-!wwwroot/uploads/.gitkeep
+**/wwwroot/uploads/*
+!**/wwwroot/uploads/.gitkeep
 *.db
 *.db-shm
 *.db-wal

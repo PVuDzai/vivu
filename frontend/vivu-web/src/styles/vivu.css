@@ -470,4 +470,10 @@
   .vv-nav__links {
     display: none;
   }
+  .vv-user-name {
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

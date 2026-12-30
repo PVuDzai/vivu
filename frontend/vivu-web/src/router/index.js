@@ -19,8 +19,8 @@ const routes = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/vehicles', name: 'vehicles', component: VehiclesView },
   { path: '/vehicles/:id', name: 'vehicle-detail', component: VehicleDetailView },
-  { path: '/login', name: 'login', component: LoginView },
-  { path: '/register', name: 'register', component: RegisterView },
+  { path: '/login', name: 'login', component: LoginView, meta: { guestOnly: true } },
+  { path: '/register', name: 'register', component: RegisterView, meta: { guestOnly: true } },
   { path: '/profile', name: 'profile', component: ProfileKycView, meta: { requiresAuth: true } },
   { path: '/my-trips', name: 'my-trips', component: MyTripsView, meta: { requiresAuth: true } },
   { path: '/contracts/:bookingId', name: 'contract-detail', component: ContractDetailView, meta: { requiresAuth: true } },
@@ -41,6 +41,9 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
+  if (to.meta.guestOnly && auth.isAuthenticated) {
+    return { name: 'home' }
+  }
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
     return { name: 'login', query: { redirect: to.fullPath } }
   }

@@ -26,9 +26,9 @@ const transmissions = [
 ]
 const sortOptions = [
   { title: 'Mới nhất', value: 'newest' },
-  { title: 'Giá thấp đến cao', value: 'price_asc' },
-  { title: 'Giá cao đến thấp', value: 'price_desc' },
-  { title: 'Đánh giá cao nhất', value: 'rating' },
+  { title: 'Giá tăng dần', value: 'price_asc' },
+  { title: 'Giá giảm dần', value: 'price_desc' },
+  { title: 'Đánh giá cao', value: 'rating' },
 ]
 
 async function fetchVehicles(resetPage = false) {

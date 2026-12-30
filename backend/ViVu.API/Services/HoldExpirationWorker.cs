@@ -17,33 +17,44 @@ public class HoldExpirationWorker : BackgroundService
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromMinutes(1));
-        while (!stoppingToken.IsCancellationRequested && await timer.WaitForNextTickAsync(stoppingToken))
+        try
         {
-            try
+            while (!stoppingToken.IsCancellationRequested && await timer.WaitForNextTickAsync(stoppingToken))
             {
-                using var scope = _scopeFactory.CreateScope();
-                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-                var now = DateTime.UtcNow;
-                var expiredBookings = await db.Bookings
-                    .Where(b => b.Status == "Approved" && b.HoldExpiresAt != null && b.HoldExpiresAt < now)
-                    .ToListAsync(stoppingToken);
-
-                if (expiredBookings.Count > 0)
+                try
                 {
-                    foreach (var booking in expiredBookings)
+                    using var scope = _scopeFactory.CreateScope();
+                    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+                    var now = DateTime.UtcNow;
+                    var expiredBookings = await db.Bookings
+                        .Where(b => b.Status == "Approved" && b.HoldExpiresAt != null && b.HoldExpiresAt < now)
+                        .ToListAsync(stoppingToken);
+
+                    if (expiredBookings.Count > 0)
                     {
-                        booking.Status = "Cancelled";
-                        booking.CancelReason = "Hết hạn thanh toán cọc (quá 15 phút giữ chỗ).";
+                        foreach (var booking in expiredBookings)
+                        {
+                            booking.Status = "Cancelled";
+                            booking.CancelReason = "Hết hạn thanh toán cọc (quá 15 phút giữ chỗ).";
+                        }
+                        await db.SaveChangesAsync(stoppingToken);
+                        _logger.LogInformation("Auto-cancelled {Count} expired hold bookings.", expiredBookings.Count);
                     }
-                    await db.SaveChangesAsync(stoppingToken);
-                    _logger.LogInformation("Auto-cancelled {Count} expired hold bookings.", expiredBookings.Count);
+                }
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error while expiring hold bookings.");
                 }
             }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error while expiring hold bookings.");
-            }
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Graceful shutdown
         }
     }
 }

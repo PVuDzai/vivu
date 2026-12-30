@@ -88,6 +88,8 @@ function openEdit(item) {
   dialog.value = true
 }
 
+const dialogError = ref('')
+
 function toLocalInput(iso) {
   if (!iso) return ''
   const d = new Date(iso)
@@ -98,6 +100,7 @@ function toLocalInput(iso) {
 async function saveMaintenance() {
   saving.value = true
   feedback.value = { type: '', text: '' }
+  dialogError.value = ''
   try {
     const payload = {
       type: form.value.type,
@@ -121,7 +124,9 @@ async function saveMaintenance() {
     dialog.value = false
     await loadData()
   } catch (err) {
-    feedback.value = { type: 'error', text: err.response?.data?.message || 'Lưu phiếu bảo dưỡng thất bại.' }
+    const msg = err.response?.data?.message || 'Lưu phiếu bảo dưỡng thất bại.'
+    dialogError.value = msg
+    feedback.value = { type: 'error', text: msg }
   } finally {
     saving.value = false
   }
@@ -207,11 +212,14 @@ onMounted(() => loadData())
         </v-data-table>
       </div>
 
-      <v-dialog v-model="dialog" max-width="640">
+      <v-dialog v-model="dialog" max-width="640" @update:model-value="v => { if (!v) dialogError = '' }">
         <v-card color="surface" rounded="xl" class="pa-6">
           <h2 style="font-size: var(--text-title); margin-bottom: var(--space-md);">
             {{ editingId ? 'Cập nhật phiếu bảo dưỡng' : 'Tạo lịch bảo dưỡng mới' }}
           </h2>
+          <v-alert v-if="dialogError" type="error" variant="tonal" rounded="lg" class="mb-4">
+            {{ dialogError }}
+          </v-alert>
           <v-row dense>
             <v-col cols="12" sm="6">
               <v-select
