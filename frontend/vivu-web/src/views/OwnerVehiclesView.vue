@@ -245,7 +245,7 @@ onMounted(() => loadVehicles())
             <v-col cols="12" sm="3"><v-select v-model="form.transmission" :items="['Auto', 'Manual']" label="Hộp số" hide-details="auto" /></v-col>
             <v-col cols="12" sm="4"><v-text-field v-model.number="form.pricePerDay" label="Giá ngày thường" type="number" hide-details="auto" /></v-col>
             <v-col cols="12" sm="4"><v-text-field v-model.number="form.weekendPrice" label="Giá cuối tuần" type="number" hide-details="auto" /></v-col>
-            <v-col cols="12" sm="4"><v-select v-model="form.locationCity" :items="['Hà Nội', 'TP.HCM', 'Đà Nẵng']" label="Thành phố" hide-details="auto" /></v-col>
+            <v-col cols="12" sm="4"><v-select v-model="form.locationCity" :items="['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Hải Phòng', 'Đà Lạt']" label="Thành phố" hide-details="auto" /></v-col>
             <v-col cols="12" sm="6"><v-text-field v-model="form.pickupAddress" label="Địa chỉ giao xe" hide-details="auto" /></v-col>
             <v-col cols="12" sm="6"><v-text-field v-model="form.nextInspectionDate" label="Hạn đăng kiểm" type="date" hide-details="auto" /></v-col>
             <v-col cols="12" sm="4"><v-text-field v-model.number="form.currentOdoKm" label="ODO hiện tại (km)" type="number" hide-details="auto" /></v-col>

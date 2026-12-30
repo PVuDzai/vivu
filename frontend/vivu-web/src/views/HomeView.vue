@@ -15,7 +15,7 @@ const selectedSeats = ref(5)
 const startDate = ref(defaultLocalDateTime(1, 9))
 const endDate = ref(defaultLocalDateTime(3, 9))
 
-const cities = ['Hà Nội', 'TP.HCM', 'Đà Nẵng']
+const cities = ['Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Hải Phòng', 'Đà Lạt']
 const seatOptions = [
   { label: '4 chỗ', value: 4 },
   { label: '5 chỗ', value: 5 },

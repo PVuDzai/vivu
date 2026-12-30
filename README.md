@@ -50,12 +50,11 @@ npm run dev
 
 ---
 
-## 3. Tài khoản mẫu có sẵn (Seed Data)
+## 3. Tài khoản mẫu có sẵn (Seed Data — 27 tài khoản & 52 xe)
 
 | Vai trò | Tên đăng nhập | Mật khẩu | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| **Quản trị viên (Admin)** | `admin` | `Admin@123` | Duyệt KYC, duyệt xe mới, xem thống kê |
-| **Chủ xe 1 (`Owner`)** | `chuxe1` | `123456` | Sở hữu 5 xe tại Hà Nội (có 1 xe chạm ngưỡng cảnh báo bảo dưỡng) |
-| **Chủ xe 2 (`Owner`)** | `chuxe2` | `123456` | Sở hữu 5 xe tại TP.HCM & Đà Nẵng (có 1 xe chờ Admin duyệt) |
+| **Quản trị viên (Admin)** | `admin` | `Admin@123` | Duyệt KYC, duyệt 2 xe đang chờ duyệt, xem thống kê |
+| **24 Chủ xe (`Owner`)** | `chuxe1` → `chuxe24` | `123456` | Mỗi chủ xe sở hữu từ **1 đến 3 xe** (tổng **52 xe** phổ thông, xe điện EV và hạng sang Mercedes/BMW/Lexus/Volvo/Porsche) |
 | **Người thuê 1 (`Renter`)** | `khach1` | `123456` | Đã duyệt KYC (`Verified`) — đặt xe ngay |
 | **Người thuê 2 (`Renter`)** | `khach2` | `123456` | Trạng thái `Pending` — dùng test Admin duyệt KYC |

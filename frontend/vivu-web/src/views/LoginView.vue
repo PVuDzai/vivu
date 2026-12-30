@@ -14,7 +14,9 @@ const errorMessage = ref('')
 
 const demoAccounts = [
   { label: 'Admin', user: 'admin', pass: 'Admin@123' },
-  { label: 'Chủ xe 1', user: 'chuxe1', pass: '123456' },
+  { label: 'Chủ xe phổ thông (chuxe1)', user: 'chuxe1', pass: '123456' },
+  { label: 'Chủ xe sang (chuxe6)', user: 'chuxe6', pass: '123456' },
+  { label: 'Chủ xe điện (chuxe3)', user: 'chuxe3', pass: '123456' },
   { label: 'Người thuê (đã KYC)', user: 'khach1', pass: '123456' },
   { label: 'Người thuê (chờ KYC)', user: 'khach2', pass: '123456' },
 ]

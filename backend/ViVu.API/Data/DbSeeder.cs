@@ -7,259 +7,216 @@ public static class DbSeeder
 {
     public static async Task SeedAsync(AppDbContext db)
     {
-        if (await db.Users.AnyAsync()) return;
+        var defaultUserHash = BCrypt.Net.BCrypt.HashPassword("123456");
+        var adminHash = BCrypt.Net.BCrypt.HashPassword("Admin@123");
 
-        var admin = new User
+        var seedUsers = new List<User>
         {
-            Username = "admin",
-            Email = "admin@vivu.vn",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
-            FullName = "Quản trị viên Vi Vu",
-            Phone = "0900000001",
-            Role = "Admin",
-            KycStatus = "Verified"
+            new() { Username = "admin", Email = "admin@vivu.vn", PasswordHash = adminHash, FullName = "Quản trị viên Vi Vu", Phone = "0900000001", Role = "Admin", KycStatus = "Verified" },
+            new() { Username = "khach1", Email = "khach1@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phạm Hoàng Vũ", Phone = "0933112233", Role = "Renter", IdCardNo = "001203009999", DriverLicenseNo = "790203009999", KycStatus = "Verified" },
+            new() { Username = "khach2", Email = "khach2@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lê Gia Huy", Phone = "0944556677", Role = "Renter", IdCardNo = "001204008888", DriverLicenseNo = "790204008888", KycStatus = "Pending" },
+            new() { Username = "chuxe1", Email = "chuxe1@vivu.vn", PasswordHash = defaultUserHash, FullName = "Nguyễn Minh Quân", Phone = "0912345678", Role = "Owner", IdCardNo = "001095001234", DriverLicenseNo = "790195001234", KycStatus = "Verified" },
+            new() { Username = "chuxe2", Email = "chuxe2@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trần Thảo Linh", Phone = "0987654321", Role = "Owner", IdCardNo = "001098005678", DriverLicenseNo = "790198005678", KycStatus = "Verified" },
+            new() { Username = "chuxe3", Email = "chuxe3@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lê Đức Anh", Phone = "0913456701", Role = "Owner", IdCardNo = "001092003401", DriverLicenseNo = "790192003401", KycStatus = "Verified" },
+            new() { Username = "chuxe4", Email = "chuxe4@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phạm Quang Huy", Phone = "0913456702", Role = "Owner", IdCardNo = "001093003402", DriverLicenseNo = "790193003402", KycStatus = "Verified" },
+            new() { Username = "chuxe5", Email = "chuxe5@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đỗ Hải Yến", Phone = "0913456703", Role = "Owner", IdCardNo = "001096003403", DriverLicenseNo = "790196003403", KycStatus = "Verified" },
+            new() { Username = "chuxe6", Email = "chuxe6@vivu.vn", PasswordHash = defaultUserHash, FullName = "Vũ Thành Đạt", Phone = "0913456704", Role = "Owner", IdCardNo = "001091003404", DriverLicenseNo = "790191003404", KycStatus = "Verified" },
+            new() { Username = "chuxe7", Email = "chuxe7@vivu.vn", PasswordHash = defaultUserHash, FullName = "Hoàng Bảo Ngọc", Phone = "0913456705", Role = "Owner", IdCardNo = "001094003405", DriverLicenseNo = "790194003405", KycStatus = "Verified" },
+            new() { Username = "chuxe8", Email = "chuxe8@vivu.vn", PasswordHash = defaultUserHash, FullName = "Bùi Tuấn Kiệt", Phone = "0913456706", Role = "Owner", IdCardNo = "001090003406", DriverLicenseNo = "790190003406", KycStatus = "Verified" },
+            new() { Username = "chuxe9", Email = "chuxe9@vivu.vn", PasswordHash = defaultUserHash, FullName = "Ngô Khánh Linh", Phone = "0913456707", Role = "Owner", IdCardNo = "001097003407", DriverLicenseNo = "790197003407", KycStatus = "Verified" },
+            new() { Username = "chuxe10", Email = "chuxe10@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đặng Nhật Minh", Phone = "0913456708", Role = "Owner", IdCardNo = "001095003408", DriverLicenseNo = "790195003408", KycStatus = "Verified" },
+            new() { Username = "chuxe11", Email = "chuxe11@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trịnh Minh Thư", Phone = "0913456709", Role = "Owner", IdCardNo = "001099003409", DriverLicenseNo = "790199003409", KycStatus = "Verified" },
+            new() { Username = "chuxe12", Email = "chuxe12@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lý Hoàng Nam", Phone = "0913456710", Role = "Owner", IdCardNo = "001093003410", DriverLicenseNo = "790193003410", KycStatus = "Verified" },
+            new() { Username = "chuxe13", Email = "chuxe13@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phan Quốc Bảo", Phone = "0913456711", Role = "Owner", IdCardNo = "001092003411", DriverLicenseNo = "790192003411", KycStatus = "Verified" },
+            new() { Username = "chuxe14", Email = "chuxe14@vivu.vn", PasswordHash = defaultUserHash, FullName = "Võ Thanh Trúc", Phone = "0913456712", Role = "Owner", IdCardNo = "001096003412", DriverLicenseNo = "790196003412", KycStatus = "Verified" },
+            new() { Username = "chuxe15", Email = "chuxe15@vivu.vn", PasswordHash = defaultUserHash, FullName = "Dương Gia Bảo", Phone = "0913456713", Role = "Owner", IdCardNo = "001094003413", DriverLicenseNo = "790194003413", KycStatus = "Verified" },
+            new() { Username = "chuxe16", Email = "chuxe16@vivu.vn", PasswordHash = defaultUserHash, FullName = "Tạ Phương Anh", Phone = "0913456714", Role = "Owner", IdCardNo = "001098003414", DriverLicenseNo = "790198003414", KycStatus = "Verified" },
+            new() { Username = "chuxe17", Email = "chuxe17@vivu.vn", PasswordHash = defaultUserHash, FullName = "Mai Xuân Trường", Phone = "0913456715", Role = "Owner", IdCardNo = "001091003415", DriverLicenseNo = "790191003415", KycStatus = "Verified" },
+            new() { Username = "chuxe18", Email = "chuxe18@vivu.vn", PasswordHash = defaultUserHash, FullName = "Chu Ngọc Diệp", Phone = "0913456716", Role = "Owner", IdCardNo = "001095003416", DriverLicenseNo = "790195003416", KycStatus = "Verified" },
+            new() { Username = "chuxe19", Email = "chuxe19@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lương Văn Hùng", Phone = "0913456717", Role = "Owner", IdCardNo = "001089003417", DriverLicenseNo = "790189003417", KycStatus = "Verified" },
+            new() { Username = "chuxe20", Email = "chuxe20@vivu.vn", PasswordHash = defaultUserHash, FullName = "Cao Mỹ Duyên", Phone = "0913456718", Role = "Owner", IdCardNo = "001097003418", DriverLicenseNo = "790197003418", KycStatus = "Verified" },
+            new() { Username = "chuxe21", Email = "chuxe21@vivu.vn", PasswordHash = defaultUserHash, FullName = "Nguyễn Hữu Nghĩa", Phone = "0913456719", Role = "Owner", IdCardNo = "001092003419", DriverLicenseNo = "790192003419", KycStatus = "Verified" },
+            new() { Username = "chuxe22", Email = "chuxe22@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trần Quốc Việt", Phone = "0913456720", Role = "Owner", IdCardNo = "001093003420", DriverLicenseNo = "790193003420", KycStatus = "Verified" },
+            new() { Username = "chuxe23", Email = "chuxe23@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đinh Thị Hương", Phone = "0913456721", Role = "Owner", IdCardNo = "001096003421", DriverLicenseNo = "790196003421", KycStatus = "Verified" },
+            new() { Username = "chuxe24", Email = "chuxe24@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phùng Thế Anh", Phone = "0913456722", Role = "Owner", IdCardNo = "001094003422", DriverLicenseNo = "790194003422", KycStatus = "Verified" },
         };
 
-        var owner1 = new User
+        var existingUsernames = (await db.Users.Select(u => u.Username).ToListAsync()).ToHashSet();
+        var newUsers = seedUsers.Where(u => !existingUsernames.Contains(u.Username)).ToList();
+        if (newUsers.Count > 0)
         {
-            Username = "chuxe1",
-            Email = "chuxe1@vivu.vn",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
-            FullName = "Nguyễn Minh Quân",
-            Phone = "0912345678",
-            Role = "Owner",
-            IdCardNo = "001095001234",
-            DriverLicenseNo = "790195001234",
-            KycStatus = "Verified"
+            db.Users.AddRange(newUsers);
+            await db.SaveChangesAsync();
+        }
+
+        var userMap = await db.Users.ToDictionaryAsync(u => u.Username, u => u.Id);
+
+        var seedVehicles = new List<(string OwnerUsername, Vehicle Vehicle, string ImageUrl)>
+        {
+            ("chuxe1", new Vehicle { LicensePlate = "30K-123.45", Brand = "Toyota", Model = "Vios G", Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 750000m, WeekendPrice = 850000m, LocationCity = "Hà Nội", PickupAddress = "Cầu Giấy, Hà Nội", Description = "Sedan hạng B bền bỉ, tiết kiệm xăng 5.7L/100km, có camera 360 và Apple CarPlay.", CurrentOdoKm = 24800, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(8)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Toyota_Vios_1.5_VVT-i_G_%28IV%29_%E2%80%93_f_13032025.jpg/960px-Toyota_Vios_1.5_VVT-i_G_%28IV%29_%E2%80%93_f_13032025.jpg"),
+            ("chuxe1", new Vehicle { LicensePlate = "30K-567.89", Brand = "Mazda", Model = "CX-5 Premium", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 1150000m, WeekendPrice = 1300000m, LocationCity = "Hà Nội", PickupAddress = "Thanh Xuân, Hà Nội", Description = "SUV 5 chỗ gầm cao êm ái, nội thất da Nappa, loa Bose, phù hợp đi Tam Đảo, Ba Vì.", CurrentOdoKm = 35200, LastMaintenanceOdoKm = 30000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(18)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic%2C_front_right.jpg/960px-2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic%2C_front_right.jpg"),
+            ("chuxe1", new Vehicle { LicensePlate = "30H-888.66", Brand = "Mitsubishi", Model = "Xpander Cross", Year = 2023, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 950000m, WeekendPrice = 1100000m, LocationCity = "Hà Nội", PickupAddress = "Hà Đông, Hà Nội", Description = "MPV 7 chỗ gầm cao rộng rãi cho gia đình và nhóm bạn đi du lịch cuối tuần.", CurrentOdoKm = 18500, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(10)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/2018_Mitsubishi_Xpander_Ultimate_1.5_NC1W_%2820190623%29.jpg/960px-2018_Mitsubishi_Xpander_Ultimate_1.5_NC1W_%2820190623%29.jpg"),
+            ("chuxe2", new Vehicle { LicensePlate = "51K-234.56", Brand = "Hyundai", Model = "Accent AT", Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 700000m, WeekendPrice = 800000m, LocationCity = "TP.HCM", PickupAddress = "Quận 7, TP.HCM", Description = "Sedan phổ thông êm ái, màn hình giải trí tích hợp bản đồ dẫn đường, giao xe tận nơi.", CurrentOdoKm = 16000, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(9)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2019_Hyundai_Accent_1.6L%2C_front_10.8.19.jpg/960px-2019_Hyundai_Accent_1.6L%2C_front_10.8.19.jpg"),
+            ("chuxe2", new Vehicle { LicensePlate = "51K-777.99", Brand = "Kia", Model = "Carnival Signature", Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 1650000m, WeekendPrice = 1900000m, LocationCity = "TP.HCM", PickupAddress = "TP. Thủ Đức, TP.HCM", Description = "MPV cao cấp 7 chỗ ghế thương gia chỉnh điện, cửa trượt tự động, cực êm cho đường dài.", CurrentOdoKm = 9400, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(16)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2025_Kia_Carnival_Hybrid_EX%2C_front_right%2C_10-12-2025.jpg/960px-2025_Kia_Carnival_Hybrid_EX%2C_front_right%2C_10-12-2025.jpg"),
+            ("chuxe2", new Vehicle { LicensePlate = "51H-333.22", Brand = "Kia", Model = "Morning X-Line", Year = 2022, BodyType = "Hatchback", Seats = 4, Transmission = "Manual", PricePerDay = 550000m, WeekendPrice = 620000m, LocationCity = "TP.HCM", PickupAddress = "Bình Thạnh, TP.HCM", Description = "Xe đô thị nhỏ gọn dễ luồn lách phố đông, tiết kiệm nhiên liệu tối đa.", CurrentOdoKm = 32000, LastMaintenanceOdoKm = 30000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(5)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2018_Kia_Picanto_3_Automatic_1.2_Front.jpg/960px-2018_Kia_Picanto_3_Automatic_1.2_Front.jpg"),
+            ("chuxe3", new Vehicle { LicensePlate = "30K-456.12", Brand = "VinFast", Model = "VF 8 Eco", Year = 2024, BodyType = "EV", Seats = 5, Transmission = "Auto", PricePerDay = 1350000m, WeekendPrice = 1500000m, LocationCity = "Hà Nội", PickupAddress = "Nam Từ Liêm, Hà Nội", Description = "SUV điện hạng D vận hành mạnh mẽ, trợ lý ảo tiếng Việt, giao xe kèm 90% pin.", CurrentOdoKm = 11200, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 12000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(14)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/VinFast_VF_8_DSC_8568.jpg/960px-VinFast_VF_8_DSC_8568.jpg"),
+            ("chuxe3", new Vehicle { LicensePlate = "30K-999.01", Brand = "VinFast", Model = "VF 5 Plus", Year = 2024, BodyType = "EV", Seats = 5, Transmission = "Auto", PricePerDay = 650000m, WeekendPrice = 750000m, LocationCity = "Hà Nội", PickupAddress = "Đống Đa, Hà Nội", Description = "Xe điện đô thị nhỏ gọn, chi phí sạc siêu rẻ, phù hợp đi làm và đi chơi nội thành.", CurrentOdoKm = 4200, LastMaintenanceOdoKm = 0, MaintenanceIntervalKm = 12000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(20)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/VinFast_VF5.jpg/960px-VinFast_VF5.jpg"),
+            ("chuxe3", new Vehicle { LicensePlate = "30L-118.07", Brand = "VinFast", Model = "VF 7 Plus", Year = 2024, BodyType = "EV", Seats = 5, Transmission = "Auto", PricePerDay = 1150000m, WeekendPrice = 1300000m, LocationCity = "Hà Nội", PickupAddress = "Tây Hồ, Hà Nội", Description = "SUV điện thiết kế thể thao, 349 mã lực, cửa sổ trời toàn cảnh, hỗ trợ lái ADAS.", CurrentOdoKm = 6800, LastMaintenanceOdoKm = 0, MaintenanceIntervalKm = 12000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(22)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/VinFast_VF7%2C_front_NYIAS_2022.jpg/960px-VinFast_VF7%2C_front_NYIAS_2022.jpg"),
+            ("chuxe4", new Vehicle { LicensePlate = "43A-686.86", Brand = "Honda", Model = "CR-V L", Year = 2023, BodyType = "SUV", Seats = 7, Transmission = "Auto", PricePerDay = 1250000m, WeekendPrice = 1400000m, LocationCity = "Đà Nẵng", PickupAddress = "Hải Châu, Đà Nẵng", Description = "SUV 7 chỗ trang bị Honda Sensing an toàn, phù hợp hành trình Hội An, Bà Nà và Huế.", CurrentOdoKm = 21500, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(11)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Honda_CR-V_e-HEV_Elegance_AWD_%28VI%29_%E2%80%93_f_14072024.jpg/960px-Honda_CR-V_e-HEV_Elegance_AWD_%28VI%29_%E2%80%93_f_14072024.jpg"),
+            ("chuxe4", new Vehicle { LicensePlate = "43A-512.34", Brand = "Honda", Model = "City RS", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 800000m, WeekendPrice = 900000m, LocationCity = "Đà Nẵng", PickupAddress = "Sơn Trà, Đà Nẵng", Description = "Sedan hạng B lái thể thao nhất phân khúc, có lẫy chuyển số và phanh đĩa 4 bánh.", CurrentOdoKm = 12400, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(15)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg/960px-Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg"),
+            ("chuxe4", new Vehicle { LicensePlate = "43A-779.12", Brand = "Honda", Model = "HR-V RS", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 980000m, WeekendPrice = 1120000m, LocationCity = "Đà Nẵng", PickupAddress = "Ngũ Hành Sơn, Đà Nẵng", Description = "CUV 5 chỗ tăng áp 1.5L VTEC Turbo bốc và mượt, nội thất rộng rãi cho cặp đôi và gia đình.", CurrentOdoKm = 9800, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(17)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg/960px-2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg"),
+            ("chuxe5", new Vehicle { LicensePlate = "51K-909.09", Brand = "Ford", Model = "Everest Titanium", Year = 2024, BodyType = "SUV", Seats = 7, Transmission = "Auto", PricePerDay = 1550000m, WeekendPrice = 1750000m, LocationCity = "TP.HCM", PickupAddress = "Quận 1, TP.HCM", Description = "SUV 7 chỗ khung gầm rời máy dầu 2.0L Bi-Turbo mạnh mẽ, phù hợp đi địa hình và đường đèo.", CurrentOdoKm = 6000, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 10000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(18)), ApprovalStatus = "Pending", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ford_Everest_3.0_V6_Turbo_Diesel_4WD_Platinum_%28III%29_%E2%80%93_f_02012026.jpg/960px-Ford_Everest_3.0_V6_Turbo_Diesel_4WD_Platinum_%28III%29_%E2%80%93_f_02012026.jpg"),
+            ("chuxe5", new Vehicle { LicensePlate = "51K-442.18", Brand = "Ford", Model = "Territory Titanium", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 1100000m, WeekendPrice = 1250000m, LocationCity = "TP.HCM", PickupAddress = "Quận 3, TP.HCM", Description = "SUV 5 chỗ khoang hành khách siêu rộng, màn hình kép 12.3 inch, cửa sổ trời Panorama.", CurrentOdoKm = 14200, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 10000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(14)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/FORD_EQUATOR_China_%284%29.jpg/960px-FORD_EQUATOR_China_%284%29.jpg"),
+            ("chuxe5", new Vehicle { LicensePlate = "51K-668.24", Brand = "Hyundai", Model = "Santa Fe Calligraphy", Year = 2024, BodyType = "SUV", Seats = 7, Transmission = "Auto", PricePerDay = 1550000m, WeekendPrice = 1750000m, LocationCity = "TP.HCM", PickupAddress = "Phú Nhuận, TP.HCM", Description = "SUV 7 chỗ cao cấp thế hệ mới, 2 hàng ghế thương gia, camera 360 và hiển thị HUD kính lái.", CurrentOdoKm = 8300, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(19)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey%2C_front_left%2C_2024-06-30.jpg/960px-2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey%2C_front_left%2C_2024-06-30.jpg"),
+            ("chuxe6", new Vehicle { LicensePlate = "30K-889.01", Brand = "Mercedes-Benz", Model = "C200 Avantgarde", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 2300000m, WeekendPrice = 2650000m, LocationCity = "Hà Nội", PickupAddress = "Hoàn Kiếm, Hà Nội", Description = "Sedan hạng sang thế hệ W206 lịch lãm, đèn viền nội thất 64 màu, phù hợp gặp đối tác và tiệc cưới.", CurrentOdoKm = 13500, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 8000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(16)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mercedes-Benz_W206_IMG_5796.jpg/960px-Mercedes-Benz_W206_IMG_5796.jpg"),
+            ("chuxe6", new Vehicle { LicensePlate = "30K-889.02", Brand = "Mercedes-Benz", Model = "GLC 300 4MATIC", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 3300000m, WeekendPrice = 3800000m, LocationCity = "Hà Nội", PickupAddress = "Ba Đình, Hà Nội", Description = "SUV hạng sang dẫn động 4 bánh toàn thời gian, loa Burmester 15 loa, kính cách âm đa lớp.", CurrentOdoKm = 11000, LastMaintenanceOdoKm = 8000, MaintenanceIntervalKm = 8000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(18)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mercedes-Benz_X254_1X7A6343.jpg/960px-Mercedes-Benz_X254_1X7A6343.jpg"),
+            ("chuxe6", new Vehicle { LicensePlate = "30L-889.03", Brand = "Mercedes-Benz", Model = "E300 AMG", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 3200000m, WeekendPrice = 3600000m, LocationCity = "Hà Nội", PickupAddress = "Tây Hồ, Hà Nội", Description = "Sedan doanh nhân hạng sang gói thể thao AMG, vận hành đỉnh cao và khoang sau cực êm.", CurrentOdoKm = 7900, LastMaintenanceOdoKm = 0, MaintenanceIntervalKm = 8000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(22)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mercedes-Benz_W214_1X7A1841.jpg/960px-Mercedes-Benz_W214_1X7A1841.jpg"),
+            ("chuxe7", new Vehicle { LicensePlate = "51K-991.01", Brand = "BMW", Model = "320i M Sport", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 2450000m, WeekendPrice = 2800000m, LocationCity = "TP.HCM", PickupAddress = "Quận 2, TP.HCM", Description = "Sedan thể thao hạng sang cảm giác lái sắc bén, vô lăng M Sport và màn hình cong BMW OS 8.", CurrentOdoKm = 12100, LastMaintenanceOdoKm = 8000, MaintenanceIntervalKm = 8000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(17)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2019_BMW_318d_SE_Automatic_2.0_Front.jpg/960px-2019_BMW_318d_SE_Automatic_2.0_Front.jpg"),
+            ("chuxe7", new Vehicle { LicensePlate = "51K-991.02", Brand = "BMW", Model = "X3 xDrive30i M Sport", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 3100000m, WeekendPrice = 3550000m, LocationCity = "TP.HCM", PickupAddress = "Quận 7, TP.HCM", Description = "SUV hạng sang dẫn động xDrive mạnh mẽ 245 mã lực, loa Harman Kardon, rộng rãi và sang trọng.", CurrentOdoKm = 10500, LastMaintenanceOdoKm = 8000, MaintenanceIntervalKm = 8000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(18)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/BMW_G45_20_IMG_3794.jpg/960px-BMW_G45_20_IMG_3794.jpg"),
+            ("chuxe7", new Vehicle { LicensePlate = "51K-991.03", Brand = "Porsche", Model = "Macan", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 4600000m, WeekendPrice = 5200000m, LocationCity = "TP.HCM", PickupAddress = "Quận 1, TP.HCM", Description = "SUV thể thao hạng sang đẳng cấp Porsche, hộp số PDK siêu mượt, tạo điểm nhấn cho mọi sự kiện.", CurrentOdoKm = 8400, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 10000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(20)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Porsche_Macan_4_IMG_2153.jpg/960px-Porsche_Macan_4_IMG_2153.jpg"),
+            ("chuxe8", new Vehicle { LicensePlate = "30K-310.01", Brand = "Toyota", Model = "Camry 2.5Q", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 1500000m, WeekendPrice = 1700000m, LocationCity = "Hà Nội", PickupAddress = "Hai Bà Trưng, Hà Nội", Description = "Sedan hạng D cao cấp, ghế sau ngả điện có bảng điều khiển riêng, dàn loa JBL 9 loa.", CurrentOdoKm = 15200, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(14)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg/960px-2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg"),
+            ("chuxe8", new Vehicle { LicensePlate = "30K-310.02", Brand = "Toyota", Model = "Corolla Cross V", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 1050000m, WeekendPrice = 1200000m, LocationCity = "Hà Nội", PickupAddress = "Long Biên, Hà Nội", Description = "CUV đô thị bán chạy hàng đầu, gói an toàn Toyota Safety Sense, cốp rộng cho vali du lịch.", CurrentOdoKm = 17400, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(13)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg/960px-2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg"),
+            ("chuxe8", new Vehicle { LicensePlate = "30L-310.03", Brand = "Toyota", Model = "Innova Cross HEV", Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 1250000m, WeekendPrice = 1420000m, LocationCity = "Hà Nội", PickupAddress = "Cầu Giấy, Hà Nội", Description = "MPV 7 chỗ Hybrid siêu tiết kiệm 4.9L/100km, hàng ghế giữa kiểu thương gia có bệ đỡ chân.", CurrentOdoKm = 9200, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(21)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg/960px-Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg"),
+            ("chuxe9", new Vehicle { LicensePlate = "51K-700.01", Brand = "Lexus", Model = "RX 350 Luxury", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 4200000m, WeekendPrice = 4800000m, LocationCity = "TP.HCM", PickupAddress = "Quận 1, TP.HCM", Description = "SUV hạng sang êm ái bậc nhất phân khúc, da Semi-Aniline, loa Mark Levinson 21 loa.", CurrentOdoKm = 9600, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 10000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(19)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Lexus_RX_500h_F_SPORT%2B_%28V%29_%E2%80%93_f_14072024.jpg/960px-Lexus_RX_500h_F_SPORT%2B_%28V%29_%E2%80%93_f_14072024.jpg"),
+            ("chuxe9", new Vehicle { LicensePlate = "51K-700.02", Brand = "Volvo", Model = "XC60 Ultimate", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 3000000m, WeekendPrice = 3450000m, LocationCity = "TP.HCM", PickupAddress = "Quận 2, TP.HCM", Description = "SUV hạng sang Thụy Điển an toàn chuẩn Bắc Âu, cần số pha lê Orrefors, loa Bowers & Wilkins.", CurrentOdoKm = 11400, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 10000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(17)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/2018_Volvo_XC60_R-Design_D5_P-Pulse_2.0_Front.jpg/960px-2018_Volvo_XC60_R-Design_D5_P-Pulse_2.0_Front.jpg"),
+            ("chuxe10", new Vehicle { LicensePlate = "30K-412.01", Brand = "Mazda", Model = "3 Luxury", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 920000m, WeekendPrice = 1050000m, LocationCity = "Hà Nội", PickupAddress = "Thanh Xuân, Hà Nội", Description = "Sedan hạng C thiết kế KODO trẻ trung, nội thất tối giản sang trọng, lái rất đầm chắc.", CurrentOdoKm = 13800, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(15)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mazda3_SKYACTIV-G.jpg/960px-Mazda3_SKYACTIV-G.jpg"),
+            ("chuxe10", new Vehicle { LicensePlate = "30K-412.02", Brand = "Mazda", Model = "2 Sport", Year = 2024, BodyType = "Hatchback", Seats = 5, Transmission = "Auto", PricePerDay = 680000m, WeekendPrice = 780000m, LocationCity = "Hà Nội", PickupAddress = "Đống Đa, Hà Nội", Description = "Hatchback 5 cửa nhỏ gọn thời trang, bán kính quay vòng nhỏ cực dễ đỗ xe trong phố.", CurrentOdoKm = 11200, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(16)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2021_Mazda2_GT_Sport_NAV_MHEV_1.5_Front.jpg/960px-2021_Mazda2_GT_Sport_NAV_MHEV_1.5_Front.jpg"),
+            ("chuxe11", new Vehicle { LicensePlate = "43A-221.01", Brand = "Hyundai", Model = "Creta Cao cấp", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 920000m, WeekendPrice = 1050000m, LocationCity = "Đà Nẵng", PickupAddress = "Hải Châu, Đà Nẵng", Description = "CUV 5 chỗ làm mát ghế trước, loa Bose 8 loa, rất hợp chạy cung đường biển Đà Nẵng - Hội An.", CurrentOdoKm = 14100, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(14)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png/960px-2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png"),
+            ("chuxe11", new Vehicle { LicensePlate = "43A-221.02", Brand = "Hyundai", Model = "Tucson Turbo", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 1150000m, WeekendPrice = 1300000m, LocationCity = "Đà Nẵng", PickupAddress = "Thanh Khê, Đà Nẵng", Description = "SUV 5 chỗ 1.6 Turbo dẫn động HTRAC mạnh mẽ, thiết kế hiện đại, cốp điện thông minh.", CurrentOdoKm = 10900, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(18)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_%28IV%29_%E2%80%93_f_05072025.jpg/960px-Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_%28IV%29_%E2%80%93_f_05072025.jpg"),
+            ("chuxe12", new Vehicle { LicensePlate = "51K-523.01", Brand = "Kia", Model = "Seltos Turbo", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 900000m, WeekendPrice = 1050000m, LocationCity = "TP.HCM", PickupAddress = "Tân Bình, TP.HCM", Description = "CUV đô thị trẻ trung, làm mát hàng ghế trước, phanh tay điện tử và Auto Hold.", CurrentOdoKm = 16500, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(12)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg/960px-Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg"),
+            ("chuxe12", new Vehicle { LicensePlate = "51K-523.02", Brand = "Kia", Model = "Sonet Premium", Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 800000m, WeekendPrice = 900000m, LocationCity = "TP.HCM", PickupAddress = "Gò Vấp, TP.HCM", Description = "CUV cỡ A gầm cao 205mm dễ đi đường ngập, trang bị cửa sổ trời và màn hình 10.25 inch.", CurrentOdoKm = 12900, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(15)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2021_Kia_Sonet_1.5_Premiere_%28Indonesia%29_front_view_03.jpg/960px-2021_Kia_Sonet_1.5_Premiere_%28Indonesia%29_front_view_03.jpg"),
+            ("chuxe13", new Vehicle { LicensePlate = "30K-634.01", Brand = "Kia", Model = "K3 Premium", Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 880000m, WeekendPrice = 980000m, LocationCity = "Hà Nội", PickupAddress = "Hoàng Mai, Hà Nội", Description = "Sedan hạng C nhiều tiện nghi: nhớ vị trí ghế, sưởi/làm mát ghế, cửa sổ trời.", CurrentOdoKm = 22100, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(10)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Kia_K3_BD_FL_Snow_White_Pearl_%2813%29_%28cropped%29.jpg/960px-Kia_K3_BD_FL_Snow_White_Pearl_%2813%29_%28cropped%29.jpg"),
+            ("chuxe13", new Vehicle { LicensePlate = "30K-634.02", Brand = "Kia", Model = "Carens Signature", Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 1050000m, WeekendPrice = 1200000m, LocationCity = "Hà Nội", PickupAddress = "Nam Từ Liêm, Hà Nội", Description = "MPV 7 chỗ thế hệ mới, nội thất đèn viền 64 màu, cửa gió điều hòa đủ cả 3 hàng ghế.", CurrentOdoKm = 10400, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(17)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/2016_Kia_Rondo_LX_Value_in_Sterling_Metallic%2C_Front_Right%2C_05-18-2023.jpg/960px-2016_Kia_Rondo_LX_Value_in_Sterling_Metallic%2C_Front_Right%2C_05-18-2023.jpg"),
+            ("chuxe14", new Vehicle { LicensePlate = "51K-645.01", Brand = "Honda", Model = "Civic RS", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 1050000m, WeekendPrice = 1200000m, LocationCity = "TP.HCM", PickupAddress = "Quận 3, TP.HCM", Description = "Sedan hạng C thể thao 1.5 Turbo 176 mã lực, loa Bose 12 loa, cảm giác lái phấn khích.", CurrentOdoKm = 11800, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(16)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Honda_Civic_e-HEV_Sport_%28XI%29_%E2%80%93_f_30062024.jpg/960px-Honda_Civic_e-HEV_Sport_%28XI%29_%E2%80%93_f_30062024.jpg"),
+            ("chuxe14", new Vehicle { LicensePlate = "51H-645.02", Brand = "Honda", Model = "Brio RS", Year = 2022, BodyType = "Hatchback", Seats = 5, Transmission = "Auto", PricePerDay = 600000m, WeekendPrice = 680000m, LocationCity = "TP.HCM", PickupAddress = "Quận 10, TP.HCM", Description = "Hatchback 5 chỗ số tự động CVT vận hành mượt, khoang sau rộng nhất nhóm xe hạng A.", CurrentOdoKm = 29400, LastMaintenanceOdoKm = 25000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(7)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Honda_Brio_DD1_FL_1.2_V_Rallye_Red.jpg/960px-Honda_Brio_DD1_FL_1.2_V_Rallye_Red.jpg"),
+            ("chuxe15", new Vehicle { LicensePlate = "43A-356.01", Brand = "Toyota", Model = "Veloz Cross Top", Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 920000m, WeekendPrice = 1050000m, LocationCity = "Đà Nẵng", PickupAddress = "Liên Chiểu, Đà Nẵng", Description = "MPV 7 chỗ ghế sofa linh hoạt, camera 360 độ, gói an toàn Toyota Safety Sense.", CurrentOdoKm = 13200, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(15)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/2022_Toyota_Avanza_1.5_G_Toyota_Safety_Sense_W101RE_%2820220403%29.jpg/960px-2022_Toyota_Avanza_1.5_G_Toyota_Safety_Sense_W101RE_%2820220403%29.jpg"),
+            ("chuxe15", new Vehicle { LicensePlate = "43A-356.02", Brand = "Toyota", Model = "Raize", Year = 2023, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 780000m, WeekendPrice = 880000m, LocationCity = "Đà Nẵng", PickupAddress = "Cẩm Lệ, Đà Nẵng", Description = "CUV nhỏ gọn động cơ 1.0 Turbo tiết kiệm, cảnh báo điểm mù, cực hợp nhóm bạn 4 người.", CurrentOdoKm = 19300, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(11)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/2021_Daihatsu_Rocky_1.0_TC_R_ADS_Package_%28Indonesia%29_front_view_02.jpg/960px-2021_Daihatsu_Rocky_1.0_TC_R_ADS_Package_%28Indonesia%29_front_view_02.jpg"),
+            ("chuxe16", new Vehicle { LicensePlate = "30L-767.01", Brand = "VinFast", Model = "VF 6 Plus", Year = 2024, BodyType = "EV", Seats = 5, Transmission = "Auto", PricePerDay = 950000m, WeekendPrice = 1100000m, LocationCity = "Hà Nội", PickupAddress = "Cầu Giấy, Hà Nội", Description = "CUV điện hạng B thiết kế châu Âu, HUD kính lái, phạm vi di chuyển ~380km mỗi lần sạc.", CurrentOdoKm = 5400, LastMaintenanceOdoKm = 0, MaintenanceIntervalKm = 12000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(22)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/VinFast_VF_6_DSC_8468.jpg/960px-VinFast_VF_6_DSC_8468.jpg"),
+            ("chuxe16", new Vehicle { LicensePlate = "30L-767.02", Brand = "VinFast", Model = "VF 9 Plus", Year = 2024, BodyType = "EV", Seats = 7, Transmission = "Auto", PricePerDay = 1900000m, WeekendPrice = 2200000m, LocationCity = "Hà Nội", PickupAddress = "Long Biên, Hà Nội", Description = "SUV điện full-size 7 chỗ hạng sang, 402 mã lực, ghế massage thông gió cực rộng.", CurrentOdoKm = 7200, LastMaintenanceOdoKm = 0, MaintenanceIntervalKm = 12000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(21)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/VinFast_VF9%2C_front_NYIAS_2022.jpg/960px-VinFast_VF9%2C_front_NYIAS_2022.jpg"),
+            ("chuxe17", new Vehicle { LicensePlate = "51K-878.01", Brand = "Hyundai", Model = "Grand i10", Year = 2023, BodyType = "Hatchback", Seats = 5, Transmission = "Auto", PricePerDay = 550000m, WeekendPrice = 650000m, LocationCity = "TP.HCM", PickupAddress = "Bình Tân, TP.HCM", Description = "Xe hạng A số tự động dễ lái cho người mới lấy bằng, có cửa gió điều hòa hàng ghế sau.", CurrentOdoKm = 21400, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(10)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Hyundai_i10_1.0_Intro_%28III%29_%E2%80%93_f_03012021.jpg/960px-Hyundai_i10_1.0_Intro_%28III%29_%E2%80%93_f_03012021.jpg"),
+            ("chuxe17", new Vehicle { LicensePlate = "51K-878.02", Brand = "Hyundai", Model = "Stargazer X", Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 900000m, WeekendPrice = 1020000m, LocationCity = "TP.HCM", PickupAddress = "Quận 8, TP.HCM", Description = "MPV 7 chỗ dáng tương lai, loa Bose 8 loa, sạc không dây, điều hòa mát cực sâu.", CurrentOdoKm = 8900, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(19)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Hyundai_Stargazer_X_KS_Cartenz_1.5_Premium_Creamy_White_Pearl_with_Black_roof.jpg/960px-Hyundai_Stargazer_X_KS_Cartenz_1.5_Premium_Creamy_White_Pearl_with_Black_roof.jpg"),
+            ("chuxe18", new Vehicle { LicensePlate = "15K-189.01", Brand = "Hyundai", Model = "Elantra N-Line", Year = 2024, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 950000m, WeekendPrice = 1100000m, LocationCity = "Hải Phòng", PickupAddress = "Ngô Quyền, Hải Phòng", Description = "Sedan thể thao 1.6 Turbo 204 mã lực, ngoại hình cá tính, phù hợp đi Cát Bà - Hạ Long.", CurrentOdoKm = 11600, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(16)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg/960px-2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg"),
+            ("chuxe18", new Vehicle { LicensePlate = "15K-189.02", Brand = "VinFast", Model = "VF e34", Year = 2023, BodyType = "EV", Seats = 5, Transmission = "Auto", PricePerDay = 800000m, WeekendPrice = 900000m, LocationCity = "Hải Phòng", PickupAddress = "Hồng Bàng, Hải Phòng", Description = "CUV điện phổ thông rộng rãi, chạy êm không tiếng ồn, hỗ trợ trạm sạc khắp thành phố.", CurrentOdoKm = 18900, LastMaintenanceOdoKm = 12000, MaintenanceIntervalKm = 12000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(12)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/2024_VinFast_VFe34%2C_06-14-2024.jpg/960px-2024_VinFast_VFe34%2C_06-14-2024.jpg"),
+            ("chuxe19", new Vehicle { LicensePlate = "30K-290.01", Brand = "Toyota", Model = "Corolla Altis V", Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 950000m, WeekendPrice = 1080000m, LocationCity = "Hà Nội", PickupAddress = "Bắc Từ Liêm, Hà Nội", Description = "Sedan hạng C khung gầm TNGA đầm chắc, vận hành bền bỉ, nội thất lịch sự.", CurrentOdoKm = 19700, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(11)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Toyota_Corolla_Hybrid_%28E210%29_IMG_4338.jpg/960px-Toyota_Corolla_Hybrid_%28E210%29_IMG_4338.jpg"),
+            ("chuxe19", new Vehicle { LicensePlate = "30L-290.02", Brand = "Toyota", Model = "Wigo G", Year = 2024, BodyType = "Hatchback", Seats = 5, Transmission = "Auto", PricePerDay = 580000m, WeekendPrice = 660000m, LocationCity = "Hà Nội", PickupAddress = "Hai Bà Trưng, Hà Nội", Description = "Xe đô thị thế hệ mới số tự động D-CVT, siêu tiết kiệm 4.3L/100km, có cảnh báo điểm mù.", CurrentOdoKm = 7600, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(20)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2014_Daihatsu_Ayla_1.0_X_B100RS_%2820190615%29.jpg/960px-2014_Daihatsu_Ayla_1.0_X_B100RS_%2820190615%29.jpg"),
+            ("chuxe20", new Vehicle { LicensePlate = "49A-401.01", Brand = "Subaru", Model = "Forester i-S EyeSight", Year = 2023, BodyType = "SUV", Seats = 5, Transmission = "Auto", PricePerDay = 1280000m, WeekendPrice = 1450000m, LocationCity = "Đà Lạt", PickupAddress = "Phường 1, Đà Lạt", Description = "SUV dẫn động 4 bánh đối xứng S-AWD bám đường vượt trội trên đèo Prenn, Mimosa và cung đường Tây Nguyên.", CurrentOdoKm = 16800, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(13)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Subaru_Forester_%28SL%29_e-BOXER_DSC_8811.jpg/960px-Subaru_Forester_%28SL%29_e-BOXER_DSC_8811.jpg"),
+            ("chuxe20", new Vehicle { LicensePlate = "49A-401.02", Brand = "Suzuki", Model = "XL7 Hybrid", Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto", PricePerDay = 880000m, WeekendPrice = 980000m, LocationCity = "Đà Lạt", PickupAddress = "Phường 3, Đà Lạt", Description = "MPV 7 chỗ lai điện tiết kiệm nhiên liệu, gầm cao thoáng, chi phí thuê cực hợp lý cho nhóm bạn đi Đà Lạt.", CurrentOdoKm = 9100, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(18)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Suzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg/960px-Suzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg"),
+            ("chuxe21", new Vehicle { LicensePlate = "51K-311.01", Brand = "Mitsubishi", Model = "Attrage CVT", Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 650000m, WeekendPrice = 720000m, LocationCity = "TP.HCM", PickupAddress = "Quận 12, TP.HCM", Description = "Sedan nhập khẩu Thái Lan tiết kiệm xăng hàng đầu, khoang sau rộng rãi, giá thuê mềm.", CurrentOdoKm = 23100, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(9)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2021_Mitsubishi_Mirage_Carbonite_Edition_in_White_Diamond%2C_front_right.jpg/960px-2021_Mitsubishi_Mirage_Carbonite_Edition_in_White_Diamond%2C_front_right.jpg"),
+            ("chuxe22", new Vehicle { LicensePlate = "30H-422.01", Brand = "VinFast", Model = "Fadil Plus", Year = 2022, BodyType = "Hatchback", Seats = 5, Transmission = "Auto", PricePerDay = 580000m, WeekendPrice = 650000m, LocationCity = "Hà Nội", PickupAddress = "Hoàng Mai, Hà Nội", Description = "Hatchback động cơ 1.4L mạnh nhất hạng A, khung gầm chắc chắn chuẩn châu Âu.", CurrentOdoKm = 34200, LastMaintenanceOdoKm = 30000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(6)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2020_VinFast_Fadil_front_view_%28Vietnam%29.png/960px-2020_VinFast_Fadil_front_view_%28Vietnam%29.png"),
+            ("chuxe23", new Vehicle { LicensePlate = "43A-533.01", Brand = "Suzuki", Model = "Swift GLX", Year = 2023, BodyType = "Hatchback", Seats = 5, Transmission = "Auto", PricePerDay = 650000m, WeekendPrice = 750000m, LocationCity = "Đà Nẵng", PickupAddress = "Hải Châu, Đà Nẵng", Description = "Hatchback kiểu dáng châu Âu cá tính, lái linh hoạt trong phố, rất được giới trẻ yêu thích.", CurrentOdoKm = 15400, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(14)), ApprovalStatus = "Approved", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg/960px-Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg"),
+            ("chuxe24", new Vehicle { LicensePlate = "15K-644.01", Brand = "Kia", Model = "Soluto AT Deluxe", Year = 2022, BodyType = "Sedan", Seats = 5, Transmission = "Auto", PricePerDay = 650000m, WeekendPrice = 730000m, LocationCity = "Hải Phòng", PickupAddress = "Lê Chân, Hải Phòng", Description = "Sedan hạng B số tự động dễ điều khiển, chi phí hợp lý, mới đăng chờ quản trị viên duyệt.", CurrentOdoKm = 26000, LastMaintenanceOdoKm = 25000, MaintenanceIntervalKm = 5000, NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(8)), ApprovalStatus = "Pending", Status = "Active" }, "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kia_Pegas_Shishi_01_2022-10-15.jpg/960px-Kia_Pegas_Shishi_01_2022-10-15.jpg"),
         };
 
-        var owner2 = new User
-        {
-            Username = "chuxe2",
-            Email = "chuxe2@vivu.vn",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
-            FullName = "Trần Thảo Linh",
-            Phone = "0987654321",
-            Role = "Owner",
-            IdCardNo = "001098005678",
-            DriverLicenseNo = "790198005678",
-            KycStatus = "Verified"
-        };
+        var existingVehicles = await db.Vehicles.Include(v => v.Images).ToDictionaryAsync(v => v.LicensePlate);
+        var changed = false;
 
-        var renter1 = new User
+        foreach (var (ownerUsername, vehicle, imageUrl) in seedVehicles)
         {
-            Username = "khach1",
-            Email = "khach1@vivu.vn",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
-            FullName = "Phạm Hoàng Vũ",
-            Phone = "0933112233",
-            Role = "Renter",
-            IdCardNo = "001203009999",
-            DriverLicenseNo = "790203009999",
-            KycStatus = "Verified"
-        };
+            if (!userMap.TryGetValue(ownerUsername, out var ownerId)) continue;
 
-        var renter2 = new User
-        {
-            Username = "khach2",
-            Email = "khach2@vivu.vn",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
-            FullName = "Lê Gia Huy",
-            Phone = "0944556677",
-            Role = "Renter",
-            IdCardNo = "001204008888",
-            DriverLicenseNo = "790204008888",
-            KycStatus = "Pending"
-        };
-
-        db.Users.AddRange(admin, owner1, owner2, renter1, renter2);
-        await db.SaveChangesAsync();
-
-        var vehicles = new List<Vehicle>
-        {
-            new()
+            if (existingVehicles.TryGetValue(vehicle.LicensePlate, out var existing))
             {
-                OwnerId = owner1.Id, LicensePlate = "30K-123.45", Brand = "Toyota", Model = "Vios G",
-                Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto",
-                PricePerDay = 750000, WeekendPrice = 850000, LocationCity = "Hà Nội",
-                PickupAddress = "Cầu Giấy, Hà Nội",
-                Description = "Xe gia đình sạch sẽ, tiết kiệm nhiên liệu, trang bị camera 360 và Apple CarPlay.",
-                CurrentOdoKm = 24800, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(8)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner1.Id, LicensePlate = "30K-567.89", Brand = "Mazda", Model = "CX-5 Premium",
-                Year = 2024, BodyType = "SUV", Seats = 5, Transmission = "Auto",
-                PricePerDay = 1150000, WeekendPrice = 1300000, LocationCity = "Hà Nội",
-                PickupAddress = "Thanh Xuân, Hà Nội",
-                Description = "SUV gầm cao êm ái, phù hợp đi Tam Đảo, Ba Vì, Hạ Long.",
-                CurrentOdoKm = 35200, LastMaintenanceOdoKm = 30000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(18)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner1.Id, LicensePlate = "30H-888.66", Brand = "Mitsubishi", Model = "Xpander Cross",
-                Year = 2023, BodyType = "MPV", Seats = 7, Transmission = "Auto",
-                PricePerDay = 950000, WeekendPrice = 1100000, LocationCity = "Hà Nội",
-                PickupAddress = "Hà Đông, Hà Nội",
-                Description = "Xe 7 chỗ rộng rãi cho nhóm bạn hoặc gia đình đi du lịch cuối tuần.",
-                CurrentOdoKm = 18500, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(10)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner1.Id, LicensePlate = "30K-456.12", Brand = "VinFast", Model = "VF 8 Eco",
-                Year = 2024, BodyType = "EV", Seats = 5, Transmission = "Auto",
-                PricePerDay = 1350000, WeekendPrice = 1500000, LocationCity = "Hà Nội",
-                PickupAddress = "Nam Từ Liêm, Hà Nội",
-                Description = "Xe điện thông minh, tăng tốc mượt, giao xe kèm 90% pin.",
-                CurrentOdoKm = 11200, LastMaintenanceOdoKm = 10000, MaintenanceIntervalKm = 12000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(14)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner2.Id, LicensePlate = "51K-234.56", Brand = "Hyundai", Model = "Accent AT",
-                Year = 2023, BodyType = "Sedan", Seats = 5, Transmission = "Auto",
-                PricePerDay = 700000, WeekendPrice = 800000, LocationCity = "TP.HCM",
-                PickupAddress = "Quận 7, TP.HCM",
-                Description = "Xe mới bảo dưỡng hãng, nội thất sạch thơm, giao xe nhanh.",
-                CurrentOdoKm = 16000, LastMaintenanceOdoKm = 15000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(9)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner2.Id, LicensePlate = "51K-777.99", Brand = "Kia", Model = "Carnival Signature",
-                Year = 2024, BodyType = "MPV", Seats = 7, Transmission = "Auto",
-                PricePerDay = 1600000, WeekendPrice = 1850000, LocationCity = "TP.HCM",
-                PickupAddress = "TP. Thủ Đức, TP.HCM",
-                Description = "MPV hạng sang 7 chỗ ghế thương gia, cực kỳ êm ái cho chuyến đi dài.",
-                CurrentOdoKm = 9400, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(16)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner2.Id, LicensePlate = "51H-333.22", Brand = "Kia", Model = "Morning X-Line",
-                Year = 2022, BodyType = "Hatchback", Seats = 4, Transmission = "Manual",
-                PricePerDay = 550000, WeekendPrice = 620000, LocationCity = "TP.HCM",
-                PickupAddress = "Bình Thạnh, TP.HCM",
-                Description = "Xe nhỏ gọn dễ đi phố đông, siêu tiết kiệm nhiên liệu.",
-                CurrentOdoKm = 32000, LastMaintenanceOdoKm = 30000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(5)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner2.Id, LicensePlate = "43A-686.86", Brand = "Honda", Model = "CR-V L",
-                Year = 2023, BodyType = "SUV", Seats = 7, Transmission = "Auto",
-                PricePerDay = 1250000, WeekendPrice = 1400000, LocationCity = "Đà Nẵng",
-                PickupAddress = "Hải Châu, Đà Nẵng",
-                Description = "Xe 7 chỗ Honda Sensing an toàn, phù hợp hành trình Hội An và Huế.",
-                CurrentOdoKm = 21500, LastMaintenanceOdoKm = 20000, MaintenanceIntervalKm = 5000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(11)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner1.Id, LicensePlate = "30K-999.01", Brand = "VinFast", Model = "VF 5 Plus",
-                Year = 2024, BodyType = "EV", Seats = 5, Transmission = "Auto",
-                PricePerDay = 650000, WeekendPrice = 750000, LocationCity = "Hà Nội",
-                PickupAddress = "Đống Đa, Hà Nội",
-                Description = "Xe điện nhỏ gọn cho phố thị, chạy êm, chi phí sạc thấp.",
-                CurrentOdoKm = 4200, LastMaintenanceOdoKm = 0, MaintenanceIntervalKm = 12000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(20)),
-                ApprovalStatus = "Approved", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1200&auto=format&fit=crop", IsPrimary = true } }
-            },
-            new()
-            {
-                OwnerId = owner2.Id, LicensePlate = "51K-909.09", Brand = "Ford", Model = "Everest Titanium",
-                Year = 2024, BodyType = "SUV", Seats = 7, Transmission = "Auto",
-                PricePerDay = 1550000, WeekendPrice = 1750000, LocationCity = "TP.HCM",
-                PickupAddress = "Quận 1, TP.HCM",
-                Description = "Xe 7 chỗ máy dầu mạnh mẽ, vừa đăng mới chờ Admin kiểm duyệt.",
-                CurrentOdoKm = 6000, LastMaintenanceOdoKm = 5000, MaintenanceIntervalKm = 10000,
-                NextInspectionDate = DateOnly.FromDateTime(DateTime.UtcNow.AddMonths(18)),
-                ApprovalStatus = "Pending", Status = "Active",
-                Images = { new VehicleImage { ImageUrl = "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&auto=format&fit=crop", IsPrimary = true } }
+                // Đồng bộ lại chủ xe (đảm bảo mỗi chủ xe 1-3 xe) và ảnh chuẩn đúng mẫu xe
+                if (existing.OwnerId != ownerId)
+                {
+                    existing.OwnerId = ownerId;
+                    changed = true;
+                }
+                var primaryImg = existing.Images.FirstOrDefault(i => i.IsPrimary);
+                if (primaryImg is null)
+                {
+                    existing.Images.Add(new VehicleImage { ImageUrl = imageUrl, IsPrimary = true });
+                    changed = true;
+                }
+                else if (primaryImg.ImageUrl != imageUrl && primaryImg.ImageUrl.Contains("unsplash.com"))
+                {
+                    primaryImg.ImageUrl = imageUrl;
+                    changed = true;
+                }
             }
-        };
+            else
+            {
+                vehicle.OwnerId = ownerId;
+                vehicle.Images.Add(new VehicleImage { ImageUrl = imageUrl, IsPrimary = true });
+                db.Vehicles.Add(vehicle);
+                changed = true;
+            }
+        }
 
-        db.Vehicles.AddRange(vehicles);
-        await db.SaveChangesAsync();
-
-        var vios = vehicles[0];
-        var cx5 = vehicles[1];
-
-        db.VehicleBlocks.Add(new VehicleBlock
+        if (changed)
         {
-            VehicleId = vios.Id,
-            StartTime = DateTime.UtcNow.Date.AddDays(5).AddHours(8),
-            EndTime = DateTime.UtcNow.Date.AddDays(6).AddHours(20),
-            Reason = "Gia đình về quê cuối tuần"
-        });
+            await db.SaveChangesAsync();
+        }
 
-        db.MaintenanceRecords.Add(new MaintenanceRecord
-        {
-            VehicleId = cx5.Id,
-            Type = "Routine",
-            Title = "Bảo dưỡng định kỳ mốc 35.000 km",
-            Description = "Thay dầu máy, lọc gió động cơ, kiểm tra phanh và lốp.",
-            StartTime = DateTime.UtcNow.Date.AddDays(2).AddHours(8),
-            EndTime = DateTime.UtcNow.Date.AddDays(2).AddHours(17),
-            OdoAtMaintenance = 35200,
-            Cost = 2800000,
-            GarageName = "Mazda Giải Phóng",
-            Status = "Scheduled"
-        });
+        // Dữ liệu lịch bận, bảo dưỡng và hợp đồng mẫu (chỉ tạo khi chưa có)
+        var vios = await db.Vehicles.FirstOrDefaultAsync(v => v.LicensePlate == "30K-123.45");
+        var cx5 = await db.Vehicles.FirstOrDefaultAsync(v => v.LicensePlate == "30K-567.89");
+        var renter1Id = userMap["khach1"];
 
-        var sampleBooking = new Booking
+        if (vios is not null && !await db.VehicleBlocks.AnyAsync())
         {
-            BookingCode = "VV-2026-0001",
-            VehicleId = vios.Id,
-            RenterId = renter1.Id,
-            StartTime = DateTime.UtcNow.Date.AddDays(2).AddHours(9),
-            EndTime = DateTime.UtcNow.Date.AddDays(4).AddHours(9),
-            BaseAmount = 1500000,
-            PlatformFee = 150000,
-            DepositAmount = 495000,
-            TotalAmount = 1650000,
-            Status = "Confirmed"
-        };
-        db.Bookings.Add(sampleBooking);
-        await db.SaveChangesAsync();
+            db.VehicleBlocks.Add(new VehicleBlock
+            {
+                VehicleId = vios.Id,
+                StartTime = DateTime.UtcNow.Date.AddDays(5).AddHours(8),
+                EndTime = DateTime.UtcNow.Date.AddDays(6).AddHours(20),
+                Reason = "Gia đình về quê cuối tuần"
+            });
+        }
 
-        db.Contracts.Add(new Contract
+        if (cx5 is not null && !await db.MaintenanceRecords.AnyAsync())
         {
-            BookingId = sampleBooking.Id,
-            ContractNumber = "HD-VV-2026-0001",
-            TermsSnapshot = "Hợp đồng thuê xe tự lái nền tảng Vi Vu. Giới hạn 300km/ngày, phụ phí vượt km 5.000đ/km, phụ phí quá giờ 100.000đ/giờ. Người thuê chịu trách nhiệm giữ gìn xe và tuân thủ Luật Giao thông Đường bộ.",
-            Status = "Draft"
-        });
+            db.MaintenanceRecords.Add(new MaintenanceRecord
+            {
+                VehicleId = cx5.Id,
+                Type = "Routine",
+                Title = "Bảo dưỡng định kỳ mốc 35.000 km",
+                Description = "Thay dầu máy, lọc gió động cơ, kiểm tra phanh và lốp.",
+                StartTime = DateTime.UtcNow.Date.AddDays(2).AddHours(8),
+                EndTime = DateTime.UtcNow.Date.AddDays(2).AddHours(17),
+                OdoAtMaintenance = 35200,
+                Cost = 2800000,
+                GarageName = "Mazda Giải Phóng",
+                Status = "Scheduled"
+            });
+        }
 
-        db.Payments.Add(new Payment
+        if (vios is not null && !await db.Bookings.AnyAsync(b => b.BookingCode == "VV-2026-0001"))
         {
-            BookingId = sampleBooking.Id,
-            Amount = 495000,
-            PaymentType = "Deposit",
-            Method = "Mock",
-            Status = "Success",
-            PaidAt = DateTime.UtcNow
-        });
+            var sampleBooking = new Booking
+            {
+                BookingCode = "VV-2026-0001",
+                VehicleId = vios.Id,
+                RenterId = renter1Id,
+                StartTime = DateTime.UtcNow.Date.AddDays(2).AddHours(9),
+                EndTime = DateTime.UtcNow.Date.AddDays(4).AddHours(9),
+                BaseAmount = 1500000,
+                PlatformFee = 150000,
+                DepositAmount = 495000,
+                TotalAmount = 1650000,
+                Status = "Confirmed"
+            };
+            db.Bookings.Add(sampleBooking);
+            await db.SaveChangesAsync();
+
+            db.Contracts.Add(new Contract
+            {
+                BookingId = sampleBooking.Id,
+                ContractNumber = "HD-VV-2026-0001",
+                TermsSnapshot = "Hợp đồng thuê xe tự lái nền tảng Vi Vu. Giới hạn 300km/ngày, phụ phí vượt km 5.000đ/km, phụ phí quá giờ 100.000đ/giờ. Người thuê chịu trách nhiệm giữ gìn xe và tuân thủ Luật Giao thông Đường bộ.",
+                Status = "Draft"
+            });
+
+            db.Payments.Add(new Payment
+            {
+                BookingId = sampleBooking.Id,
+                Amount = 495000,
+                PaymentType = "Deposit",
+                Method = "Mock",
+                Status = "Success",
+                PaidAt = DateTime.UtcNow
+            });
+        }
 
         await db.SaveChangesAsync();
     }

@@ -11,7 +11,7 @@ const page = ref(1)
 const loading = ref(false)
 const errorMessage = ref('')
 
-const cities = ['', 'Hà Nội', 'TP.HCM', 'Đà Nẵng']
+const cities = ['', 'Hà Nội', 'TP.HCM', 'Đà Nẵng', 'Hải Phòng', 'Đà Lạt']
 const bodyTypes = ['', 'Sedan', 'SUV', 'MPV', 'Hatchback', 'EV']
 const seatOptions = [
   { title: 'Tất cả số chỗ', value: null },

@@ -11,7 +11,7 @@
         </div>
       </div>
       <p style="margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted);">
-        Ảnh minh họa tạm từ Unsplash (thay bằng ảnh xe thực tế của chủ xe trong mục Quản lý đội xe).
+        Ảnh mẫu xe đúng từng dòng từ Wikimedia Commons (CC BY-SA) và ảnh bìa từ Unsplash; chủ xe có thể tải ảnh thực tế trong mục Đội xe.
       </p>
     </div>
   </footer>
