@@ -15,6 +15,54 @@ public static class DbSeeder
             new() { Username = "admin", Email = "admin@vivu.vn", PasswordHash = adminHash, FullName = "Quản trị viên Vi Vu", Phone = "0900000001", Role = "Admin", KycStatus = "Verified" },
             new() { Username = "khach1", Email = "khach1@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phạm Hoàng Vũ", Phone = "0933112233", Role = "Renter", IdCardNo = "001203009999", DriverLicenseNo = "790203009999", KycStatus = "Verified" },
             new() { Username = "khach2", Email = "khach2@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lê Gia Huy", Phone = "0944556677", Role = "Renter", IdCardNo = "001204008888", DriverLicenseNo = "790204008888", KycStatus = "Pending" },
+            new() { Username = "khach3", Email = "khach3@vivu.vn", PasswordHash = defaultUserHash, FullName = "Nguyễn Văn An", Phone = "0932100003", Role = "Renter", IdCardNo = "001203000003", DriverLicenseNo = "790203000003", KycStatus = "Verified" },
+            new() { Username = "khach4", Email = "khach4@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trần Thị Minh Châu", Phone = "0932100004", Role = "Renter", IdCardNo = "001204000004", DriverLicenseNo = "790204000004", KycStatus = "Verified" },
+            new() { Username = "khach5", Email = "khach5@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lê Hoàng Phúc", Phone = "0932100005", Role = "Renter", IdCardNo = "001205000005", DriverLicenseNo = "790205000005", KycStatus = "Verified" },
+            new() { Username = "khach6", Email = "khach6@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phạm Ngọc Anh", Phone = "0932100006", Role = "Renter", IdCardNo = "001206000006", DriverLicenseNo = "790206000006", KycStatus = "Verified" },
+            new() { Username = "khach7", Email = "khach7@vivu.vn", PasswordHash = defaultUserHash, FullName = "Hoàng Đức Mạnh", Phone = "0932100007", Role = "Renter", IdCardNo = "001207000007", DriverLicenseNo = "790207000007", KycStatus = "Verified" },
+            new() { Username = "khach8", Email = "khach8@vivu.vn", PasswordHash = defaultUserHash, FullName = "Vũ Thùy Dung", Phone = "0932100008", Role = "Renter", IdCardNo = "001208000008", DriverLicenseNo = "790208000008", KycStatus = "Verified" },
+            new() { Username = "khach9", Email = "khach9@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đặng Quốc Khánh", Phone = "0932100009", Role = "Renter", IdCardNo = "001209000009", DriverLicenseNo = "790209000009", KycStatus = "Verified" },
+            new() { Username = "khach10", Email = "khach10@vivu.vn", PasswordHash = defaultUserHash, FullName = "Bùi Hải Đăng", Phone = "0932100010", Role = "Renter", IdCardNo = "001200000010", DriverLicenseNo = "790200000010", KycStatus = "Verified" },
+            new() { Username = "khach11", Email = "khach11@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đỗ Mai Phương", Phone = "0932100011", Role = "Renter", IdCardNo = "001201000011", DriverLicenseNo = "790201000011", KycStatus = "Verified" },
+            new() { Username = "khach12", Email = "khach12@vivu.vn", PasswordHash = defaultUserHash, FullName = "Hồ Trọng Nghĩa", Phone = "0932100012", Role = "Renter", IdCardNo = "001202000012", DriverLicenseNo = "790202000012", KycStatus = "Verified" },
+            new() { Username = "khach13", Email = "khach13@vivu.vn", PasswordHash = defaultUserHash, FullName = "Ngô Gia Kiệt", Phone = "0932100013", Role = "Renter", IdCardNo = "001203000013", DriverLicenseNo = "790203000013", KycStatus = "Verified" },
+            new() { Username = "khach14", Email = "khach14@vivu.vn", PasswordHash = defaultUserHash, FullName = "Dương Thanh Hằng", Phone = "0932100014", Role = "Renter", IdCardNo = "001204000014", DriverLicenseNo = "790204000014", KycStatus = "Verified" },
+            new() { Username = "khach15", Email = "khach15@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lý Minh Tuấn", Phone = "0932100015", Role = "Renter", IdCardNo = "001205000015", DriverLicenseNo = "790205000015", KycStatus = "Verified" },
+            new() { Username = "khach16", Email = "khach16@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phan Bảo Trâm", Phone = "0932100016", Role = "Renter", IdCardNo = "001206000016", DriverLicenseNo = "790206000016", KycStatus = "Verified" },
+            new() { Username = "khach17", Email = "khach17@vivu.vn", PasswordHash = defaultUserHash, FullName = "Võ Nhật Hào", Phone = "0932100017", Role = "Renter", IdCardNo = "001207000017", DriverLicenseNo = "790207000017", KycStatus = "Verified" },
+            new() { Username = "khach18", Email = "khach18@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trịnh Quang Vinh", Phone = "0932100018", Role = "Renter", IdCardNo = "001208000018", DriverLicenseNo = "790208000018", KycStatus = "Verified" },
+            new() { Username = "khach19", Email = "khach19@vivu.vn", PasswordHash = defaultUserHash, FullName = "Tạ Khánh Vy", Phone = "0932100019", Role = "Renter", IdCardNo = "001209000019", DriverLicenseNo = "790209000019", KycStatus = "Verified" },
+            new() { Username = "khach20", Email = "khach20@vivu.vn", PasswordHash = defaultUserHash, FullName = "Mai Đức Thịnh", Phone = "0932100020", Role = "Renter", IdCardNo = "001200000020", DriverLicenseNo = "790200000020", KycStatus = "Verified" },
+            new() { Username = "khach21", Email = "khach21@vivu.vn", PasswordHash = defaultUserHash, FullName = "Chu Thu Hà", Phone = "0932100021", Role = "Renter", IdCardNo = "001201000021", DriverLicenseNo = "790201000021", KycStatus = "Verified" },
+            new() { Username = "khach22", Email = "khach22@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lương Tiến Dũng", Phone = "0932100022", Role = "Renter", IdCardNo = "001202000022", DriverLicenseNo = "790202000022", KycStatus = "Verified" },
+            new() { Username = "khach23", Email = "khach23@vivu.vn", PasswordHash = defaultUserHash, FullName = "Cao Hoàng Yến", Phone = "0932100023", Role = "Renter", IdCardNo = "001203000023", DriverLicenseNo = "790203000023", KycStatus = "Verified" },
+            new() { Username = "khach24", Email = "khach24@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đinh Công Sơn", Phone = "0932100024", Role = "Renter", IdCardNo = "001204000024", DriverLicenseNo = "790204000024", KycStatus = "Verified" },
+            new() { Username = "khach25", Email = "khach25@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phùng Minh Khôi", Phone = "0932100025", Role = "Renter", IdCardNo = "001205000025", DriverLicenseNo = "790205000025", KycStatus = "Verified" },
+            new() { Username = "khach26", Email = "khach26@vivu.vn", PasswordHash = defaultUserHash, FullName = "Nguyễn Lan Hương", Phone = "0932100026", Role = "Renter", IdCardNo = "001206000026", DriverLicenseNo = "790206000026", KycStatus = "Verified" },
+            new() { Username = "khach27", Email = "khach27@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trần Gia Bảo", Phone = "0932100027", Role = "Renter", IdCardNo = "001207000027", DriverLicenseNo = "790207000027", KycStatus = "Verified" },
+            new() { Username = "khach28", Email = "khach28@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lê Quỳnh Như", Phone = "0932100028", Role = "Renter", IdCardNo = "001208000028", DriverLicenseNo = "790208000028", KycStatus = "Verified" },
+            new() { Username = "khach29", Email = "khach29@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phạm Thành Trung", Phone = "0932100029", Role = "Renter", IdCardNo = "001209000029", DriverLicenseNo = "790209000029", KycStatus = "Verified" },
+            new() { Username = "khach30", Email = "khach30@vivu.vn", PasswordHash = defaultUserHash, FullName = "Hoàng Tuấn Anh", Phone = "0932100030", Role = "Renter", IdCardNo = "001200000030", DriverLicenseNo = "790200000030", KycStatus = "Verified" },
+            new() { Username = "khach31", Email = "khach31@vivu.vn", PasswordHash = defaultUserHash, FullName = "Vũ Hồng Nhung", Phone = "0932100031", Role = "Renter", IdCardNo = "001201000031", DriverLicenseNo = "790201000031", KycStatus = "Verified" },
+            new() { Username = "khach32", Email = "khach32@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đặng Hải Phong", Phone = "0932100032", Role = "Renter", IdCardNo = "001202000032", DriverLicenseNo = "790202000032", KycStatus = "Verified" },
+            new() { Username = "khach33", Email = "khach33@vivu.vn", PasswordHash = defaultUserHash, FullName = "Bùi Thảo My", Phone = "0932100033", Role = "Renter", IdCardNo = "001203000033", DriverLicenseNo = "790203000033", KycStatus = "Verified" },
+            new() { Username = "khach34", Email = "khach34@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đỗ Xuân Bắc", Phone = "0932100034", Role = "Renter", IdCardNo = "001204000034", DriverLicenseNo = "790204000034", KycStatus = "Verified" },
+            new() { Username = "khach35", Email = "khach35@vivu.vn", PasswordHash = defaultUserHash, FullName = "Hồ Minh Triết", Phone = "0932100035", Role = "Renter", IdCardNo = "001205000035", DriverLicenseNo = "790205000035", KycStatus = "Verified" },
+            new() { Username = "khach36", Email = "khach36@vivu.vn", PasswordHash = defaultUserHash, FullName = "Ngô Phương Thảo", Phone = "0932100036", Role = "Renter", IdCardNo = "001206000036", DriverLicenseNo = "790206000036", KycStatus = "Verified" },
+            new() { Username = "khach37", Email = "khach37@vivu.vn", PasswordHash = defaultUserHash, FullName = "Dương Việt Hoàng", Phone = "0932100037", Role = "Renter", IdCardNo = "001207000037", DriverLicenseNo = "790207000037", KycStatus = "Verified" },
+            new() { Username = "khach38", Email = "khach38@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lý Ngọc Hân", Phone = "0932100038", Role = "Renter", IdCardNo = "001208000038", DriverLicenseNo = "790208000038", KycStatus = "Verified" },
+            new() { Username = "khach39", Email = "khach39@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phan Đức Duy", Phone = "0932100039", Role = "Renter", IdCardNo = "001209000039", DriverLicenseNo = "790209000039", KycStatus = "Verified" },
+            new() { Username = "khach40", Email = "khach40@vivu.vn", PasswordHash = defaultUserHash, FullName = "Võ Kim Ngân", Phone = "0932100040", Role = "Renter", IdCardNo = "001200000040", DriverLicenseNo = "790200000040", KycStatus = "Verified" },
+            new() { Username = "khach41", Email = "khach41@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trịnh Gia Hưng", Phone = "0932100041", Role = "Renter", IdCardNo = "001201000041", DriverLicenseNo = "790201000041", KycStatus = "Verified" },
+            new() { Username = "khach42", Email = "khach42@vivu.vn", PasswordHash = defaultUserHash, FullName = "Tạ Thùy Linh", Phone = "0932100042", Role = "Renter", IdCardNo = "001202000042", DriverLicenseNo = "790202000042", KycStatus = "Verified" },
+            new() { Username = "khach43", Email = "khach43@vivu.vn", PasswordHash = defaultUserHash, FullName = "Mai Quốc Cường", Phone = "0932100043", Role = "Renter", IdCardNo = "001203000043", DriverLicenseNo = "790203000043", KycStatus = "Verified" },
+            new() { Username = "khach44", Email = "khach44@vivu.vn", PasswordHash = defaultUserHash, FullName = "Chu Bảo Long", Phone = "0932100044", Role = "Renter", IdCardNo = "001204000044", DriverLicenseNo = "790204000044", KycStatus = "Verified" },
+            new() { Username = "khach45", Email = "khach45@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lương Mỹ Linh", Phone = "0932100045", Role = "Renter", IdCardNo = "001205000045", DriverLicenseNo = "790205000045", KycStatus = "Verified" },
+            new() { Username = "khach46", Email = "khach46@vivu.vn", PasswordHash = defaultUserHash, FullName = "Cao Đức Tài", Phone = "0932100046", Role = "Renter", IdCardNo = "001206000046", DriverLicenseNo = "790206000046", KycStatus = "Pending" },
+            new() { Username = "khach47", Email = "khach47@vivu.vn", PasswordHash = defaultUserHash, FullName = "Đinh Ngọc Diệp", Phone = "0932100047", Role = "Renter", IdCardNo = "001207000047", DriverLicenseNo = "790207000047", KycStatus = "Pending" },
+            new() { Username = "khach48", Email = "khach48@vivu.vn", PasswordHash = defaultUserHash, FullName = "Phùng Anh Quân", Phone = "0932100048", Role = "Renter", IdCardNo = "001208000048", DriverLicenseNo = "790208000048", KycStatus = "Pending" },
+            new() { Username = "khach49", Email = "khach49@vivu.vn", PasswordHash = defaultUserHash, FullName = "Nguyễn Minh Thiện", Phone = "0932100049", Role = "Renter", KycStatus = "Unverified" },
+            new() { Username = "khach50", Email = "khach50@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trần Hải Nam", Phone = "0932100050", Role = "Renter", KycStatus = "Unverified" },
             new() { Username = "chuxe1", Email = "chuxe1@vivu.vn", PasswordHash = defaultUserHash, FullName = "Nguyễn Minh Quân", Phone = "0912345678", Role = "Owner", IdCardNo = "001095001234", DriverLicenseNo = "790195001234", KycStatus = "Verified" },
             new() { Username = "chuxe2", Email = "chuxe2@vivu.vn", PasswordHash = defaultUserHash, FullName = "Trần Thảo Linh", Phone = "0987654321", Role = "Owner", IdCardNo = "001098005678", DriverLicenseNo = "790198005678", KycStatus = "Verified" },
             new() { Username = "chuxe3", Email = "chuxe3@vivu.vn", PasswordHash = defaultUserHash, FullName = "Lê Đức Anh", Phone = "0913456701", Role = "Owner", IdCardNo = "001092003401", DriverLicenseNo = "790192003401", KycStatus = "Verified" },
@@ -216,6 +264,136 @@ public static class DbSeeder
                 Status = "Success",
                 PaidAt = DateTime.UtcNow
             });
+        }
+
+
+        // 34 đơn thuê đã ký hợp đồng của 30 người thuê khác nhau (trải đều các chủ xe)
+        var allVehiclesByPlate = await db.Vehicles.ToDictionaryAsync(v => v.LicensePlate);
+        var existingBookingCodes = (await db.Bookings.Select(b => b.BookingCode).ToListAsync()).ToHashSet();
+
+        var signedTripSeeds = new List<(string Code, string Plate, string RenterUsername, int StartOffsetDays, int Days, string BookingStatus, string ContractStatus, int KmDriven, decimal ExtraFee, string? ExtraNote, int? Rating, string? ReviewComment)>
+        {
+            ("VV-2026-0101", "30K-123.45", "khach3", -48, 2, "Completed", "Closed", 340, 0m, null, 5, "Xe Toyota Vios sạch sẽ, tiết kiệm xăng, chủ xe giao đúng giờ."),
+            ("VV-2026-0102", "30K-567.89", "khach4", -44, 3, "Completed", "Closed", 520, 0m, null, 5, "Mazda CX-5 chạy đèo Tam Đảo cực êm, loa Bose nghe rất thích."),
+            ("VV-2026-0103", "30H-888.66", "khach5", -41, 2, "Completed", "Closed", 410, 0m, null, 5, "Xpander 7 chỗ rộng cho cả gia đình, điều hòa mát sâu."),
+            ("VV-2026-0104", "51K-234.56", "khach6", -39, 2, "Completed", "Closed", 290, 0m, null, 4, "Hyundai Accent chạy nhẹ nhàng trong phố, thủ tục nhận xe nhanh gọn."),
+            ("VV-2026-0105", "51K-777.99", "khach7", -37, 3, "Completed", "Closed", 640, 100000m, "Trả xe trễ 1 giờ", 5, "Kia Carnival ghế thương gia đi Vũng Tàu quá êm, đáng tiền."),
+            ("VV-2026-0106", "51H-333.22", "khach8", -35, 2, "Completed", "Closed", 210, 0m, null, 4, "Morning nhỏ gọn dễ đỗ xe, chi phí thuê rất hợp túi tiền."),
+            ("VV-2026-0107", "30K-456.12", "khach9", -33, 2, "Completed", "Closed", 380, 0m, null, 5, "Lần đầu lái VinFast VF 8 thấy tăng tốc rất mượt, pin giao đủ 90%."),
+            ("VV-2026-0108", "30K-999.01", "khach10", -31, 2, "Completed", "Closed", 195, 0m, null, 5, "VF 5 Plus chạy phố êm ru, chủ xe hướng dẫn sạc rất nhiệt tình."),
+            ("VV-2026-0109", "43A-686.86", "khach11", -29, 3, "Completed", "Closed", 470, 0m, null, 5, "Honda CR-V chạy Đà Nẵng - Huế rất đầm, hệ thống an toàn yên tâm."),
+            ("VV-2026-0110", "43A-512.34", "khach12", -27, 2, "Completed", "Closed", 260, 0m, null, 5, "City RS lái bốc, xe mới thơm sạch sẽ."),
+            ("VV-2026-0111", "51K-442.18", "khach13", -26, 2, "Completed", "Closed", 320, 0m, null, 5, "Ford Territory rộng rãi bất ngờ, cửa sổ trời rất thoáng."),
+            ("VV-2026-0112", "51K-668.24", "khach14", -24, 3, "Completed", "Closed", 590, 50000m, "Phụ phí rửa xe", 5, "Santa Fe đời mới sang trọng, cả nhà đi Phan Thiết ai cũng khen."),
+            ("VV-2026-0113", "30K-889.01", "khach15", -22, 2, "Completed", "Closed", 230, 0m, null, 5, "Mercedes C200 đẹp long lanh, rất lịch sự khi đi gặp đối tác."),
+            ("VV-2026-0114", "30K-889.02", "khach16", -20, 2, "Completed", "Closed", 310, 0m, null, 5, "GLC 300 cách âm cực đỉnh, nội thất sạch như mới xuất xưởng."),
+            ("VV-2026-0115", "51K-991.01", "khach17", -19, 2, "Completed", "Closed", 275, 0m, null, 5, "BMW 320i cảm giác lái thể thao tuyệt vời, chủ xe hỗ trợ nhanh."),
+            ("VV-2026-0116", "51K-991.03", "khach18", -17, 2, "Completed", "Closed", 240, 0m, null, 5, "Trải nghiệm Porsche Macan cuối tuần quá xuất sắc, hợp đồng minh bạch."),
+            ("VV-2026-0117", "30K-310.01", "khach19", -16, 2, "Completed", "Closed", 350, 0m, null, 5, "Camry 2.5Q đi công tác cực kỳ êm ái và sang trọng."),
+            ("VV-2026-0118", "51K-700.01", "khach20", -15, 2, "Completed", "Closed", 280, 0m, null, 5, "Lexus RX 350 êm tuyệt đối, dàn loa Mark Levinson nghe mê luôn."),
+            ("VV-2026-0119", "30K-412.01", "khach21", -14, 2, "Completed", "Closed", 310, 0m, null, 4, "Mazda 3 dáng đẹp, tiết kiệm nhiên liệu, giao nhận đúng hẹn."),
+            ("VV-2026-0120", "43A-221.02", "khach22", -13, 3, "Completed", "Closed", 490, 0m, null, 5, "Hyundai Tucson Turbo chạy đèo Hải Vân rất khỏe và chắc tay lái."),
+            ("VV-2026-0121", "51K-523.01", "khach23", -12, 2, "Completed", "Closed", 265, 0m, null, 4, "Kia Seltos làm mát ghế ngồi rất sướng giữa trưa Sài Gòn."),
+            ("VV-2026-0122", "30K-634.02", "khach24", -11, 2, "Completed", "Closed", 360, 0m, null, 5, "Kia Carens 7 chỗ rộng, có cửa gió đầy đủ cho hàng ghế sau."),
+            ("VV-2026-0123", "51K-645.01", "khach25", -10, 2, "Completed", "Closed", 295, 0m, null, null, null),
+            ("VV-2026-0124", "43A-356.01", "khach26", -9, 2, "Completed", "Closed", 315, 0m, null, null, null),
+            ("VV-2026-0125", "15K-189.01", "khach27", -8, 2, "Completed", "Closed", 330, 0m, null, null, null),
+            ("VV-2026-0126", "49A-401.01", "khach28", -7, 3, "Completed", "Closed", 420, 0m, null, 5, "Subaru Forester bám đường cực tốt trên đèo Đà Lạt, rất an tâm."),
+            ("VV-2026-0127", "30L-767.01", "khach29", -1, 3, "InProgress", "Active", 0, 0m, null, null, null),
+            ("VV-2026-0128", "51K-878.02", "khach30", -1, 3, "InProgress", "Active", 0, 0m, null, null, null),
+            ("VV-2026-0129", "30K-290.01", "khach31", -1, 2, "InProgress", "Active", 0, 0m, null, null, null),
+            ("VV-2026-0130", "51K-311.01", "khach32", -1, 2, "InProgress", "Active", 0, 0m, null, null, null),
+            ("VV-2026-0131", "30H-422.01", "khach3", 7, 2, "Confirmed", "Signed", 0, 0m, null, null, null),
+            ("VV-2026-0132", "43A-533.01", "khach4", 8, 2, "Confirmed", "Signed", 0, 0m, null, null, null),
+            ("VV-2026-0133", "30L-889.03", "khach5", 9, 2, "Confirmed", "Signed", 0, 0m, null, null, null),
+            ("VV-2026-0134", "51K-700.02", "khach6", 10, 2, "Confirmed", "Signed", 0, 0m, null, null, null),
+        };
+
+        foreach (var item in signedTripSeeds)
+        {
+            if (existingBookingCodes.Contains(item.Code)) continue;
+            if (!allVehiclesByPlate.TryGetValue(item.Plate, out var veh)) continue;
+            if (!userMap.TryGetValue(item.RenterUsername, out var renterId)) continue;
+
+            var start = DateTime.UtcNow.Date.AddDays(item.StartOffsetDays).AddHours(9);
+            var end = start.AddDays(item.Days);
+            var baseAmount = veh.PricePerDay * item.Days;
+            var platformFee = Math.Round(baseAmount * 0.10m, 0);
+            var totalAmount = baseAmount + platformFee;
+            var depositAmount = Math.Round(totalAmount * 0.30m, 0);
+
+            var booking = new Booking
+            {
+                BookingCode = item.Code,
+                VehicleId = veh.Id,
+                RenterId = renterId,
+                StartTime = start,
+                EndTime = end,
+                BaseAmount = baseAmount,
+                PlatformFee = platformFee,
+                DepositAmount = depositAmount,
+                TotalAmount = totalAmount,
+                Status = item.BookingStatus,
+                CreatedAt = start.AddDays(-2)
+            };
+            db.Bookings.Add(booking);
+            await db.SaveChangesAsync();
+
+            int? checkinOdo = item.BookingStatus is "InProgress" or "Completed" ? Math.Max(0, veh.CurrentOdoKm - item.KmDriven) : null;
+            int? checkoutOdo = item.BookingStatus == "Completed" ? veh.CurrentOdoKm : null;
+
+            db.Contracts.Add(new Contract
+            {
+                BookingId = booking.Id,
+                ContractNumber = $"HD-{item.Code}",
+                TermsSnapshot = $"Hợp đồng thuê xe tự lái Vi Vu cho xe {veh.Brand} {veh.Model} ({veh.LicensePlate}). Giới hạn 300km/ngày, vượt km 5.000đ/km, quá giờ 100.000đ/giờ. Hai bên đã xác nhận ký điện tử đầy đủ.",
+                OwnerSignatureUrl = "/signatures/owner-signed.svg",
+                RenterSignatureUrl = "/signatures/renter-signed.svg",
+                CheckinOdoKm = checkinOdo,
+                CheckoutOdoKm = checkoutOdo,
+                CheckinFuelPct = checkinOdo.HasValue ? 90 : null,
+                CheckoutFuelPct = checkoutOdo.HasValue ? 85 : null,
+                ExtraFeeAmount = item.ExtraFee,
+                ExtraFeeNote = item.ExtraNote,
+                Status = item.ContractStatus,
+                SignedAt = start.AddDays(-1)
+            });
+
+            db.Payments.Add(new Payment
+            {
+                BookingId = booking.Id,
+                Amount = depositAmount,
+                PaymentType = "Deposit",
+                Method = "VietQR",
+                Status = "Success",
+                PaidAt = start.AddDays(-1)
+            });
+
+            if (item.BookingStatus == "Completed")
+            {
+                db.Payments.Add(new Payment
+                {
+                    BookingId = booking.Id,
+                    Amount = (totalAmount - depositAmount) + item.ExtraFee,
+                    PaymentType = "FinalSettlement",
+                    Method = "VietQR",
+                    Status = "Success",
+                    PaidAt = end
+                });
+            }
+
+            if (item.BookingStatus == "Completed" && item.Rating.HasValue)
+            {
+                db.Reviews.Add(new Review
+                {
+                    BookingId = booking.Id,
+                    VehicleId = veh.Id,
+                    RenterId = renterId,
+                    Rating = item.Rating.Value,
+                    Comment = item.ReviewComment,
+                    CreatedAt = end.AddHours(4)
+                });
+            }
         }
 
         await db.SaveChangesAsync();

@@ -14,6 +14,10 @@ export default defineConfig({
         target: 'http://localhost:5150',
         changeOrigin: true,
       },
+      '/signatures': {
+        target: 'http://localhost:5150',
+        changeOrigin: true,
+      },
     },
   },
 })
